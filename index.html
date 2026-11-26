@@ -11,6 +11,10 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Photo Dictionary">
+<script src="install.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
 <link rel="stylesheet" href="assets/css/book.css">
@@ -59,6 +63,10 @@
         <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
+      <button type="button" class="index-btn install-app" data-install-app>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.5 8.5L10 12l3.5-3.5M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Install app</span>
+      </button>
       <button type="button" class="index-btn" id="index-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="index">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span>Index</span>
@@ -84,7 +92,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </nav>
-  <p class="hint"><span id="total">0</span> entries · <kbd>←</kbd> <kbd>→</kbd> turn · <kbd>/</kbd> search · drag a corner or swipe · questions: <a href="mailto:info@storitellah.com">info@storitellah.com</a></p>
+  <p class="hint"><span id="total">0</span> entries · <kbd>←</kbd> <kbd>→</kbd> turn · <kbd>/</kbd> search · drag a corner or swipe · questions: <a href="mailto:info@storitellah.com">info@storitellah.com</a> · <a class="kofi" href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener"><img src="assets/img/ko-fi.webp" alt="" width="20" height="16">Tip on Ko-fi</a></p>
 </div>
 
 <div class="index" id="index" role="dialog" aria-modal="true" aria-labelledby="index-h" hidden>
@@ -105,6 +113,8 @@
       <li><a href="#labels" data-goto="labels">Labels and pronunciation</a></li>
       <li><a href="#quick-reference" data-goto="quick-reference">Quick reference</a></li>
       <li><a href="#colophon" data-goto="colophon">About and contact</a></li>
+      <li class="install-li"><a href="#" data-install-app>Install app</a></li>
+      <li><a class="kofi" href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener"><img src="assets/img/ko-fi.webp" alt="" width="20" height="16">Tip on Ko-fi</a></li>
       <li><a href="#cover" data-goto="cover">Front cover</a></li>
     </ul>
   </div>
