@@ -3,7 +3,7 @@
    network first, so a new version shows on the next load, and the stored copy
    is used when there is no connection. Fonts and libraries from other sites are
    stored the first time they load. */
-const VERSION = '2026.11.26';
+const VERSION = '2026.11.26b';
 const CACHE = 'photodictionary-' + VERSION;
 const SHELL = [
   "./",
