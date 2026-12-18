@@ -239,7 +239,7 @@ window.PD_COVERS = (function () {
     return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 12) + '" fill="none" stroke="' + g + '" stroke-width="7" stroke-dasharray="7 5"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 3) + '" fill="none" stroke="' + g + '" stroke-width="1.5"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + paper + '"/>' +
-      '<g transform="translate(' + (cx - 100 * r / 100) + " " + (cy - 100 * r / 100) + ") scale(" + (r / 100) + ')" fill="none" stroke="' + ink + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + art + "</g>";
+      '<g transform="translate(' + (cx - 100 * r / 100) + " " + (cy - 100 * r / 100) + ") scale(" + (r / 100) + ')" fill="none" stroke="' + ink + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + art.replace(/currentColor/g, ink) + "</g>";
   }
   function giltTitle(g, topY, botY, author) {
     return '<g text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600">' +
