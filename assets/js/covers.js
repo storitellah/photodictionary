@@ -445,9 +445,14 @@ window.PD_COVERS = (function () {
     if (back) return out + "</g>" + medallion(cx, Math.round(H * 0.2), 36, g, paper, lensArt(ink, paper), ink);
     // vertical rhythm: title and name sit at equal distances above and below the centre
     var R = 166, top = b + 18, room = cy - R - 22 - top, ty = Math.round(top + room * 0.5 + 7), ay = Math.round(2 * cy - ty + 13);
-    out += '<text x="' + cx + '" y="' + ty + '" text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600" font-size="21" textLength="' + (W - 2 * (b + 40)) + '" lengthAdjust="spacing">THE DICTIONARY OF PHOTOGRAPHY</text>';
     function rule(y) { return '<path d="M' + (cx - 118) + " " + y + "h96M" + (cx + 22) + " " + y + 'h96" stroke="' + gl + '" stroke-width="1.2"/>' + sprig(cx, y, gl); }
-    out += rule(ty + 24);
+    // title banner: crosses the inner frame so the one-line title can be set larger
+    var bx = 103, bw = W - 2 * bx, bh = 64, by = ty - 9 - bh / 2;
+    out += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" fill="' + ink + '"/>';
+    out += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" fill="none" stroke="' + g + '" stroke-width="2"/>';
+    out += '<rect x="' + (bx + 6) + '" y="' + (by + 6) + '" width="' + (bw - 12) + '" height="' + (bh - 12) + '" fill="none" stroke="' + g + '" stroke-width="0.9"/>';
+    out += sprig(bx, by + bh / 2, gl) + sprig(bx + bw, by + bh / 2, gl);
+    out += '<text x="' + cx + '" y="' + ty + '" text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600" font-size="24.5" textLength="' + (bw - 36) + '" lengthAdjust="spacing">THE DICTIONARY OF PHOTOGRAPHY</text>';
     // orbit: twelve icons evenly round the lens
     var n = 12, i2;
     for (i2 = 0; i2 < n; i2++) {
