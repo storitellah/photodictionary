@@ -441,6 +441,117 @@ window.PD_COVERS = (function () {
     return out;
   }
 
+
+  /* =====================================================================
+     Documentary family: covers built from small "photographs" of everyday
+     community life, drawn as simple duotone prints. Warm and literal.
+     ===================================================================== */
+  function person(x, y, k, c) {
+    // a friendly figure: head and rounded shoulders, standing on y
+    return '<circle cx="' + x + '" cy="' + (y - 21 * k) + '" r="' + (4.4 * k) + '" fill="' + c + '"/>' +
+      '<path d="M' + (x - 6.5 * k) + " " + y + "v" + (-7 * k) + "q0 " + (-7.5 * k) + " " + (6.5 * k) + " " + (-7.5 * k) + "t" + (6.5 * k) + " " + (7.5 * k) + "v" + (7 * k) + 'z" fill="' + c + '"/>';
+  }
+  var SCENES = {
+    family: function (P) { return '<rect width="100" height="75" fill="' + P.sky + '"/><rect y="56" width="100" height="19" fill="' + P.ground + '"/><circle cx="80" cy="18" r="8" fill="' + P.sun + '"/>' + person(34, 62, 1.25, P.ink) + person(52, 62, 1.15, P.ink2) + person(44, 64, 0.8, P.accent) + person(66, 62, 0.95, P.ink); },
+    market: function (P) { return '<rect width="100" height="75" fill="' + P.sky + '"/><rect y="58" width="100" height="17" fill="' + P.ground + '"/>' + '<path d="M14 24h52l6 12H8z" fill="' + P.accent + '"/><path d="M22 24l-4 12M34 24l-2 12M46 24v12M58 24l2 12" stroke="' + P.sky + '" stroke-width="3"/><rect x="12" y="44" width="56" height="5" fill="' + P.ink2 + '"/><path d="M14 49v9M66 49v9" stroke="' + P.ink2 + '" stroke-width="2"/><circle cx="24" cy="41" r="3.5" fill="' + P.sun + '"/><circle cx="33" cy="41" r="3.5" fill="' + P.sun + '"/><circle cx="42" cy="41" r="3.5" fill="' + P.ground + '"/>' + person(82, 64, 1.15, P.ink) + person(56, 64, 0.95, P.ink); },
+    school: function (P) { return '<rect width="100" height="75" fill="' + P.sky + '"/><rect x="10" y="10" width="50" height="32" fill="' + P.ink2 + '"/><path d="M16 20h26M16 27h36M16 34h18" stroke="' + P.sky + '" stroke-width="2"/><rect y="62" width="100" height="13" fill="' + P.ground + '"/>' + person(76, 64, 1.3, P.ink) + '<rect x="62" y="44" width="11" height="8" fill="' + P.sun + '"/>' + person(40, 66, 0.85, P.accent) + person(26, 66, 0.85, P.ink); },
+    farm: function (P) { var r = ""; for (var i = 0; i < 7; i++) r += '<path d="M' + (-20 + i * 18) + ' 75L' + (30 + i * 9) + ' 46" stroke="' + P.ink2 + '" stroke-width="1.6" opacity="0.6"/>'; return '<rect width="100" height="75" fill="' + P.sky + '"/><path d="M0 46h100v29H0z" fill="' + P.ground + '"/>' + r + '<circle cx="22" cy="18" r="8" fill="' + P.sun + '"/>' + person(66, 62, 1.2, P.ink) + '<path d="M72 46l12 18M80 60h8" stroke="' + P.ink + '" stroke-width="2"/>'; },
+    football: function (P) { return '<rect width="100" height="75" fill="' + P.sky + '"/><rect y="48" width="100" height="27" fill="' + P.ground + '"/><path d="M76 34v20M76 34h18v20" fill="none" stroke="' + P.sky2 + '" stroke-width="2.4"/>' + person(28, 64, 0.95, P.ink) + person(46, 66, 0.9, P.accent) + person(62, 62, 0.95, P.ink2) + '<circle cx="54" cy="66" r="3.2" fill="' + P.sky2 + '" stroke="' + P.ink + '" stroke-width="0.8"/>'; },
+    boat: function (P) { return '<rect width="100" height="75" fill="' + P.sky + '"/><rect y="46" width="100" height="29" fill="' + P.water + '"/><path d="M6 58q6-3 12 0t12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="' + P.sky2 + '" stroke-width="1.4"/><path d="M28 48h46l-6 9H34z" fill="' + P.ink2 + '"/><path d="M50 48V18l18 26z" fill="' + P.sun + '"/>' + person(40, 48, 0.75, P.ink) + '<circle cx="20" cy="16" r="6" fill="' + P.sun + '"/>'; },
+    city: function (P) { return '<rect width="100" height="75" fill="' + P.sky + '"/><path d="M0 52V30h14v-8h12v30h8V18h14v34h10V26h14v26h8V34h20v18z" fill="' + P.ink2 + '"/><path d="M40 24h3M40 30h3M40 36h3M68 32h3M68 38h3" stroke="' + P.sun + '" stroke-width="2"/><rect y="52" width="100" height="23" fill="' + P.ground + '"/>' + person(30, 68, 1.1, P.ink) + person(64, 70, 1.05, P.accent); },
+    portrait: function (P) { return '<rect width="100" height="75" fill="' + P.sky2 + '"/><circle cx="50" cy="30" r="12" fill="' + P.ink + '"/><path d="M26 75v-12q0-18 24-18t24 18v12z" fill="' + P.ink + '"/><path d="M44 56h12" stroke="' + P.accent + '" stroke-width="3"/>'; },
+    mother: function (P) { return '<rect width="100" height="75" fill="' + P.sky + '"/><rect y="58" width="100" height="17" fill="' + P.ground + '"/><path d="M68 58V30M58 34q10-10 20 0" fill="none" stroke="' + P.ink2 + '" stroke-width="2.6"/><circle cx="68" cy="26" r="9" fill="' + P.ground + '"/>' + person(36, 64, 1.3, P.ink) + person(50, 64, 0.75, P.accent) + '<path d="M42 50h5" stroke="' + P.ink + '" stroke-width="2"/>'; },
+    harvest: function (P) { return '<rect width="100" height="75" fill="' + P.sky + '"/><rect y="50" width="100" height="25" fill="' + P.ground + '"/><path d="M10 50l4-14 4 14M22 50l4-18 4 18M84 50l4-16 4 16" fill="' + P.ink2 + '"/>' + person(46, 64, 1.2, P.ink) + '<ellipse cx="46" cy="31" rx="9" ry="4" fill="' + P.sun + '"/>' + person(66, 64, 1.0, P.accent); }
+  };
+  var SCENE_ORDER = ["family", "market", "school", "farm", "football", "boat", "city", "portrait", "mother", "harvest"];
+  function print(kind, x, y, w, P, mat, frameC, rot) {
+    var h = w * 0.75, m = mat || 0, k = w / 100;
+    var t = "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")" + (rot ? " rotate(" + rot + " " + (w / 2 + m) + " " + (h / 2 + m) + ")" : "");
+    return '<g transform="' + t + '">' +
+      (m ? '<rect x="1.5" y="2.5" width="' + (w + 2 * m) + '" height="' + (h + 2 * m + (mat > 10 ? m * 1.6 : 0)) + '" fill="#000" opacity="0.18"/>' +
+        '<rect width="' + (w + 2 * m) + '" height="' + (h + 2 * m + (mat > 10 ? m * 1.6 : 0)) + '" fill="' + frameC + '"/>' : "") +
+      '<clipPath id="cp"><rect width="100" height="75"/></clipPath>' +
+      '<g transform="translate(' + m + " " + m + ") scale(" + k.toFixed(3) + ')" clip-path="url(#cp)">' + SCENES[kind](P) + "</g></g>";
+  }
+  function oneLineTitle(y, size, fill, font, weight, width) {
+    return '<text x="' + W / 2 + '" y="' + y + '" text-anchor="middle" fill="' + fill + '" font-family="' + font + '" font-weight="' + weight + '" font-size="' + size + '" textLength="' + width + '" lengthAdjust="spacing">THE DICTIONARY OF PHOTOGRAPHY</text>';
+  }
+  function nameLine(y, size, fill, font, spacing) {
+    return '<text x="' + W / 2 + '" y="' + y + '" text-anchor="middle" fill="' + fill + '" font-family="' + font + '" font-weight="600" font-size="' + size + '" letter-spacing="' + spacing + '">BRIAN OTIENO</text>';
+  }
+  var SANS = "'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif", SERIF = "'Libre Baskerville', Georgia, serif";
+
+  /* ---- J. Gallery wall: a grid of matted prints on linen ---- */
+  function galleryWall(back) {
+    var P = { sky: "#cfe0e3", sky2: "#eef3f1", ground: "#b8a27c", sun: "#e7b44a", water: "#6d9aa6", ink: "#23363a", ink2: "#47646a", accent: "#c4583a" };
+    var out = '<rect width="' + W + '" height="' + H + '" fill="#ece4d4"/>' + '<rect x="30" y="30" width="' + (W - 60) + '" height="' + (H - 60) + '" fill="none" stroke="#23363a" stroke-width="2"/>';
+    var gw = 3, cell = 162, gap = 22, mat = 10, total = gw * (cell + 2 * mat) + (gw - 1) * gap, x0 = (W - total) / 2;
+    var rows = back ? 1 : 3, y0 = back ? 120 : Math.round(H / 2 - (rows * (cell * 0.75 + 2 * mat) + (rows - 1) * gap) / 2) + 10;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < gw; c++) {
+      out += print(SCENE_ORDER[(r * 3 + c) % SCENE_ORDER.length], x0 + c * (cell + 2 * mat + gap), y0 + r * (cell * 0.75 + 2 * mat + gap), cell, P, mat, "#fbf8f1", 0);
+    }
+    if (back) return out;
+    out += oneLineTitle(y0 - 60, 25, "#23363a", SERIF, 700, W - 140);
+    out += '<path d="M' + (W / 2 - 60) + " " + (y0 - 38) + 'h120" stroke="#c4583a" stroke-width="3"/>';
+    var yb = y0 + rows * (cell * 0.75 + 2 * mat) + (rows - 1) * gap;
+    out += nameLine(yb + 70, 20, "#23363a", SANS, 8);
+    return out;
+  }
+  /* ---- K. Film strips: two strips of community photographs ---- */
+  function strip(y, n, P, start) {
+    var fw = 112, gap = 12, total = n * fw + (n - 1) * gap, x0 = (W - total) / 2 - 10, h = fw * 0.75 + 30, out = "";
+    out += '<rect x="0" y="' + y + '" width="' + W + '" height="' + h + '" fill="#141a1c"/>';
+    for (var i = 0; i < 40; i++) { out += '<rect x="' + (6 + i * 18) + '" y="' + (y + 5) + '" width="9" height="6" rx="1.5" fill="#f2ead8"/><rect x="' + (6 + i * 18) + '" y="' + (y + h - 11) + '" width="9" height="6" rx="1.5" fill="#f2ead8"/>'; }
+    for (i = 0; i < n; i++) out += print(SCENE_ORDER[(start + i) % SCENE_ORDER.length], x0 + i * (fw + gap) + 10, y + 15, fw, P, 0, "", 0);
+    return out;
+  }
+  function filmStrips(back) {
+    var P = { sky: "#d9e6e3", sky2: "#f4f1e8", ground: "#c9a86b", sun: "#f0b44c", water: "#5f8f99", ink: "#1d2b2e", ink2: "#3f5a5f", accent: "#d0603f" };
+    var out = '<rect width="' + W + '" height="' + H + '" fill="#2f5d62"/>', sh = 112 * 0.75 + 30;
+    out += strip(70, 5, P, 0) + strip(H - 70 - sh, 5, P, 5);
+    if (back) return out;
+    var cy = H / 2;
+    out += oneLineTitle(cy - 6, 30, "#f6efdd", SANS, 700, W - 120);
+    out += '<path d="M' + (W / 2 - 70) + " " + (cy + 22) + 'h140" stroke="#f0b44c" stroke-width="3"/>';
+    out += nameLine(cy + 66, 20, "#f6efdd", SANS, 8);
+    return out;
+  }
+  /* ---- L. Instant prints: three overlapping instant photographs ---- */
+  function instantPrints(back) {
+    var P = { sky: "#d6e5ea", sky2: "#f5f1e6", ground: "#bfa576", sun: "#eab04b", water: "#6a98a5", ink: "#2a2a2e", ink2: "#4e5d66", accent: "#c95b3c" };
+    var out = '<rect width="' + W + '" height="' + H + '" fill="#e8d9bf"/>' + '<rect x="28" y="28" width="' + (W - 56) + '" height="' + (H - 56) + '" fill="none" stroke="#2a2a2e" stroke-width="1.6"/>';
+    var cy = back ? 190 : H / 2, w = 196, m = 14;
+    out += print("market", W / 2 - 266, cy - 125, w, P, m, "#fffdf8", -7);
+    out += print("football", W / 2 + 40, cy - 112, w, P, m, "#fffdf8", 6);
+    out += print("family", W / 2 - 112, cy - 92, w, P, m, "#fffdf8", -1);
+    if (back) return out;
+    out += oneLineTitle(cy - 205, 27, "#2a2a2e", ROMAN, 600, W - 130);
+    out += '<path d="M' + (W / 2 - 50) + " " + (cy - 181) + 'h100" stroke="#c95b3c" stroke-width="3"/>';
+    out += nameLine(cy + 215, 20, "#2a2a2e", SANS, 8);
+    return out;
+  }
+  /* ---- M. Camera window: a big friendly camera whose lens shows a family ---- */
+  function cameraWindow(back) {
+    var P = { sky: "#d4e3ea", sky2: "#f1eee5", ground: "#c0a26d", sun: "#efb64e", water: "#5e8f9b", ink: "#1f3d6b", ink2: "#3c5f8c", accent: "#c45a3b" };
+    var g = "#e2c070", out = '<rect width="' + W + '" height="' + H + '" fill="#1f3d6b"/>';
+    out += '<rect x="30" y="30" width="' + (W - 60) + '" height="' + (H - 60) + '" fill="none" stroke="' + g + '" stroke-width="2"/><rect x="40" y="40" width="' + (W - 80) + '" height="' + (H - 80) + '" fill="none" stroke="' + g + '" stroke-width="1"/>';
+    // simple rows of icons along top and bottom (straight, not circular)
+    var row = ["camera", "people", "film", "house", "lens", "family", "tripod", "seedling", "roll", "group", "bulb"];
+    row.forEach(function (n, i) { var x = 75 + i * ((W - 150) / (row.length - 1)); out += icon(n, x, 80, 26, g, 1.6) + icon(row[(i + 5) % row.length], x, H - 80, 26, g, 1.6); });
+    out += '<path d="M60 112H' + (W - 60) + "M60 " + (H - 112) + "H" + (W - 60) + '" stroke="' + g + '" stroke-width="1.4"/>';
+    if (back) return out;
+    var cx = W / 2, cy = H / 2 + 10, bw = 400, bh = 260;
+    out += '<rect x="' + (cx - bw / 2) + '" y="' + (cy - bh / 2) + '" width="' + bw + '" height="' + bh + '" rx="26" fill="none" stroke="' + g + '" stroke-width="4"/>';
+    out += '<path d="M' + (cx - 70) + " " + (cy - bh / 2) + "l18-34h104l18 34" + '" fill="none" stroke="' + g + '" stroke-width="4" stroke-linejoin="round"/>';
+    out += '<rect x="' + (cx + 120) + '" y="' + (cy - bh / 2 + 24) + '" width="44" height="26" rx="5" fill="none" stroke="' + g + '" stroke-width="3"/>';
+    out += '<circle cx="' + cx + '" cy="' + (cy + 12) + '" r="104" fill="none" stroke="' + g + '" stroke-width="4"/>';
+    out += '<clipPath id="lensclip"><circle cx="' + cx + '" cy="' + (cy + 12) + '" r="92"/></clipPath>';
+    out += '<g clip-path="url(#lensclip)"><g transform="translate(' + (cx - 125) + " " + (cy + 12 - 94) + ') scale(2.5)">' + SCENES.family(P) + "</g></g>";
+    out += oneLineTitle(205, 27, g, ROMAN, 600, W - 160);
+    out += nameLine(H - 178, 20, g, ROMAN, 8);
+    return out;
+  }
+
   var OPTIONS = [
     { id: "kitenge", name: "Kitenge band", note: "Deep teal cloth with an ochre sawtooth band; camera, lens, film and flash doodles set in diamond medallions, aperture marks at the corners.", draw: kitenge },
     { id: "beadwork", name: "Beadwork", note: "Charcoal ground framed by three rows of bead-like dots in red, white, ochre and teal, with doodles in round medallions.", draw: beadwork },
@@ -450,6 +561,10 @@ window.PD_COVERS = (function () {
     { id: "lexicon", name: "Lexicon frieze", fluid: true, family: "gilt", cloth: "#5a1a22", paper: "#f0e4cc", note: "Oxblood cloth whose border is spelled out in gilt with terms from the book (aperture, bokeh, chiaroscuro, consent, dignity and more), aperture corner blocks, and a medallion of two faces in conversation with a lens between them.", draw: lexicon },
     { id: "contact-sheet", name: "Contact sheet", fluid: true, family: "gilt", cloth: "#1f3b2e", paper: "#efe8d6", note: "Bottle-green cloth with a gilt film-strip border, each frame holding a person, couple, elder or child, and a medallion of three generations seen through a hexagonal aperture.", draw: contactSheet },
     { id: "community", name: "Community", fluid: true, family: "gilt", note: "Navy cloth with a gilt border and an orbit of photography and community icons around a medallion of people of all ages gathered under a camera aperture; the title on one line.", draw: community },
+    { id: "gallery-wall", name: "Gallery wall", fluid: true, note: "Linen-coloured cover hung with nine matted prints of everyday life: a family, a market, a classroom, a farm, children's football, a fishing boat, a city street, a portrait and a mother and child.", draw: galleryWall },
+    { id: "film-strips", name: "Film strips", fluid: true, note: "Deep teal with two strips of film running across the top and bottom, ten frames of community life, and the title in clean capitals between them.", draw: filmStrips },
+    { id: "instant-prints", name: "Instant prints", fluid: true, note: "Warm sand cover with three instant photographs dropped on the table: a market, a football match and a family.", draw: instantPrints },
+    { id: "camera-window", name: "Camera window", fluid: true, note: "Navy and gold, with a big friendly camera whose lens shows a family outdoors, framed by straight rows of photography and community icons.", draw: cameraWindow },
     { id: "circle-of-light", name: "Circle of light", fluid: true, family: "gilt", cloth: "#23222a", paper: "#ece6d8", note: "Charcoal cloth with a border of suns and film perforations; gilt rays burst from a medallion of twelve people holding hands around a lens.", draw: circleOfLight }
   ];
 
