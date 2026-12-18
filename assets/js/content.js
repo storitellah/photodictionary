@@ -199,16 +199,17 @@ window.PD = (function () {
   var CATS = {
     exposure: "EXPOSURE", light: "LIGHTING", optics: "OPTICS", composition: "COMPOSITION",
     colour: "COLOUR", digital: "DIGITAL", gear: "EQUIPMENT", film: "FILM", genre: "GENRE",
-    business: "BUSINESS", history: "HISTORY", social: "SOCIAL MEDIA", ethics: "ETHICS"
+    business: "BUSINESS", history: "HISTORY", social: "SOCIAL MEDIA", ethics: "ETHICS", development: "DEVELOPMENT"
   };
   var CAT_NAMES = {
     exposure: "exposure", light: "light and lighting", optics: "lenses and optics", composition: "composition",
     colour: "colour", digital: "digital imaging and editing", gear: "cameras and equipment", film: "film and the darkroom",
     genre: "genres and styles", business: "business and rights", history: "history and vintage processes",
-    social: "social media and mobile", ethics: "ethics, consent and NGO practice"
+    social: "social media and mobile", ethics: "ethics, consent and NGO practice", development: "development and humanitarian work"
   };
   var PROPER = ["Adobe RGB", "Bayer filter", "Rembrandt lighting", "Zone System", "Dutch angle", "T-stop", "X-sync",
-    "Group f/64", "Kodachrome", "Dóchas Code", "Content Credentials", "AI-generated image", "Fibonacci spiral"];
+    "Group f/64", "Kodachrome", "Dóchas Code", "Content Credentials", "AI-generated image", "Fibonacci spiral",
+    "Sendai Framework", "Sustainable Development Goals", "Most Significant Change", "Core Humanitarian Standard", "WASH"];
 
   function fold(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function slugify(s) { return fold(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
@@ -246,6 +247,9 @@ window.PD = (function () {
     termByName[x.t.toLowerCase()] = x;
   });
 
+  var MAIN_TERMS = TERMS.filter(function (x) { return x.c !== "development"; });
+  var DEV_TERMS = TERMS.filter(function (x) { return x.c === "development"; });
+
   /* Study pages: 8 composition plates + an ethics spread */
   var STUDY = ENTRIES;
   STUDY.forEach(function (e, i) { e.num = i * 2 + 1; e.target = "plate-" + e.slug; });
@@ -256,13 +260,13 @@ window.PD = (function () {
   /* ===================================================================
      Glossary blocks
      =================================================================== */
-  function glossBlocks() {
+  function glossBlocks(list) {
     var blocks = [], lastLetter = "";
-    TERMS.forEach(function (x) {
+    list.forEach(function (x) {
       if (x.letter !== lastLetter) {
         lastLetter = x.letter;
         blocks.push({ kind: "letter", letter: x.letter, hw: x.hw, slug: x.slug,
-          html: '<div class="gb gb-letter" id="letter-' + x.letter.toLowerCase() + '-mark"><span class="bl">' + x.letter + x.letter.toLowerCase() + "</span></div>" });
+          html: '<div class="gb gb-letter"><span class="bl">' + x.letter + x.letter.toLowerCase() + "</span></div>" });
       }
       var meta = "";
       if (x.ipa) meta += ' <span class="ipa">/' + esc(x.ipa) + "/</span>";
@@ -315,24 +319,26 @@ window.PD = (function () {
   /* ===================================================================
      Glossary pages
      =================================================================== */
-  function glossShell(side, folio, guide, letter, colsHTML) {
-    return '<article class="page page--gloss page--' + side + '">' +
+  function glossShell(side, folio, guide, letter, colsHTML, section) {
+    var dev = section === "dev";
+    return '<article class="page page--gloss page--' + side + (dev ? " page--dev" : "") + '">' +
       runhead(side, folio, guide) +
+      (dev ? '<p class="sect-tag">Development and humanitarian vocabulary</p>' : "") +
       '<div class="gcols">' + colsHTML + "</div>" +
-      keyStrip(side) + (letter ? thumb(letter) : "") + "</article>";
+      keyStrip(side) + (dev ? '<div class="thumb thumb--dev" aria-hidden="true"><span>DEV</span></div>' : (letter ? thumb(letter) : "")) + "</article>";
   }
 
   /* Measure blocks inside a real page shell, then fill columns greedily. */
-  function paginate(host, mode, blocks) {
+  function paginate(host, mode, blocks, section) {
     var ncols = mode === "spread" ? 2 : 1;
     var m = document.createElement("div");
     m.className = "measure";
     var cols = "";
     for (var c = 0; c < ncols; c++) cols += '<div class="gcol"></div>';
-    m.innerHTML = '<div class="face">' + glossShell("right", "1", "guide", "A", cols) + "</div>";
+    m.innerHTML = '<div class="face">' + glossShell("right", "1", "guide", "A", cols, section) + "</div>";
     host.appendChild(m);
     var col = m.querySelector(".gcol");
-    var colH = col.getBoundingClientRect().height - 8;
+    var colH0 = col.getBoundingClientRect().height, colH = colH0 - Math.max(10, colH0 * 0.04);
     var probe = document.createElement("div");
     probe.className = "gcol gcol--probe";
     probe.style.width = col.getBoundingClientRect().width + "px";
@@ -361,14 +367,14 @@ window.PD = (function () {
     return pages.filter(function (p) { return p.blocks.length; }).map(function (p) {
       var first = blocks[p.blocks[0]], last = blocks[p.blocks[p.blocks.length - 1]];
       return {
-        kind: "gloss",
+        kind: "gloss", section: section || "main",
         first: first.hw, last: last.hw, letter: first.letter, lastLetter: last.letter,
         slugs: p.blocks.map(function (i) { return blocks[i].slug; }),
         letters: p.blocks.filter(function (i) { return blocks[i].kind === "letter"; }).map(function (i) { return blocks[i].letter; }),
         html: function (side, folio, single) {
           var guide = single ? first.hw + " – " + last.hw : (side === "left" ? first.hw : last.hw);
           var colsHTML = p.cols.map(function (list) { return '<div class="gcol">' + list.map(function (i) { return blocks[i].html; }).join("") + "</div>"; }).join("");
-          return glossShell(side, folio, esc(guide), first.letter, colsHTML);
+          return glossShell(side, folio, esc(guide), first.letter, colsHTML, section);
         }
       };
     });
@@ -495,7 +501,7 @@ window.PD = (function () {
       '<p class="title-author">Brian Otieno</p>' +
       '<hr class="rule">' +
       '<div class="intro">' +
-      "<p>This dictionary explains " + TERMS.length + " words used by photographers, from the chemistry of the first daguerreotypes to the vocabulary of social media and the ethics of photographing people. Every entry gives two senses: a short explanation <b>in short</b>, for anyone who has just picked up a camera, and a <b>technical</b> sense with the precise meaning, the numbers and the history.</p>" +
+      "<p>This dictionary explains " + TERMS.length + " words used by photographers, from the chemistry of the first daguerreotypes to the vocabulary of social media and the ethics of photographing people. A separate section near the end defines " + DEV_TERMS.length + " terms used by development and humanitarian organisations, such as resilience and urban resilience. Every entry gives two senses: a short explanation <b>in short</b>, for anyone who has just picked up a camera, and a <b>technical</b> sense with the precise meaning, the numbers and the history.</p>" +
       "<p>Eighteen illustrated study pages in the middle of the book show eight core composition techniques at work, and set out the principles of consent and dignity used by NGOs and community storytellers.</p>" +
       "</div>" +
       '<p class="imprint">Written by Brian Otieno · Published by <a href="https://storitellah.com" rel="noopener">Storitellah</a> · British English</p>' +
@@ -508,7 +514,7 @@ window.PD = (function () {
     var study = STUDY.map(function (e) {
       return '<li><a href="#' + e.target + '" data-goto="' + e.target + '"><span class="toc-t">' + e.heads[0].hw + '</span><span class="toc-dots"></span><span class="toc-n">S' + e.num + "</span></a></li>";
     }).join("") + '<li><a href="#plate-ethics" data-goto="plate-ethics"><span class="toc-t">consent and dignity</span><span class="toc-dots"></span><span class="toc-n">S' + ETHICS_NUM + "</span></a></li>";
-    var fm = [["how-to-use", "How to use", ctx.folios["how-to-use"]], ["labels", "Labels and codes", ctx.folios.labels], ["quick-reference", "Quick reference", ctx.folios["quick-reference"]], ["colophon", "About and contact", ctx.folios.colophon]].map(function (f) {
+    var fm = [["how-to-use", "How to use", ctx.folios["how-to-use"]], ["labels", "Labels and codes", ctx.folios.labels], ["development", "Development vocabulary", ctx.folios.development], ["quick-reference", "Quick reference", ctx.folios["quick-reference"]], ["colophon", "About and contact", ctx.folios.colophon]].map(function (f) {
       return '<li><a href="#' + f[0] + '" data-goto="' + f[0] + '"><span class="toc-t">' + f[1] + '</span><span class="toc-dots"></span><span class="toc-n">' + f[2] + "</span></a></li>";
     }).join("");
     return '<article class="page page--' + side + ' page--front" aria-label="Contents">' +
@@ -587,6 +593,25 @@ window.PD = (function () {
       '<p class="small">Set in Libre Baskerville and Source Serif 4, with IPA in Gentium. Cover border of photography doodles in mudcloth-style marks; plates drawn for this edition.</p>' +
       "</div></article>";
   }
+  function devOpener(side, folio) {
+    var themes = [
+      ["Resilience and risk", ["resilience", "urban-resilience", "shocks-and-stresses", "disaster-risk-reduction", "vulnerability"]],
+      ["Climate and cities", ["climate-adaptation", "climate-justice", "nature-based-solutions", "informal-settlement"]],
+      ["People and rights", ["displacement", "localisation", "accountability-to-affected-populations", "inclusion"]],
+      ["Programmes and evidence", ["theory-of-change", "monitoring-and-evaluation", "baseline", "most-significant-change"]],
+      ["Commissioning photography", ["photo-brief", "case-study", "donor-visibility", "credit-line"]]
+    ];
+    return '<article class="page page--' + side + ' page--front page--dev-open" aria-label="Development and humanitarian vocabulary">' +
+      runhead(side, folio, "Development vocabulary") +
+      '<div class="body"><p class="study-tag">Section · ' + DEV_TERMS.length + " entries</p>" +
+      '<h2 class="sec-h">Development and humanitarian vocabulary</h2>' +
+      '<p class="lede">Photographers working with NGOs, UN agencies and community organisations meet a second vocabulary in every brief and report. This section defines the terms that come up most, from <i>resilience</i> and <i>urban resilience</i> to <i>localisation</i> and <i>theory of change</i>, using the definitions of the agencies that set them, and notes how each one affects what and how you photograph.</p>' +
+      '<div class="themes">' + themes.map(function (t) {
+        return '<div class="theme"><h3 class="sec-h2">' + t[0] + "</h3><p>" + t[1].map(function (sl) { return termBySlug[sl] ? go(sl, esc(termBySlug[sl].hw)) : ""; }).join(" · ") + "</p></div>";
+      }).join("") + "</div>" +
+      '<p class="small">Entries follow the same pattern as the main dictionary: an <b>in short</b> sense, a <b>technical</b> sense with the source definition, and an example of what it means for photography.</p>' +
+      "</div>" + keyStrip(side) + "</article>";
+  }
   function notesPage(side, folio) {
     return '<article class="page page--' + side + ' page--notes" aria-label="Notes">' +
       runhead(side, folio, "Notes") + '<div class="body"><h2 class="sec-h">Notes</h2><div class="ruled" aria-hidden="true"></div></div></article>';
@@ -599,11 +624,12 @@ window.PD = (function () {
 
   function assemble(host, mode) {
     var spread = mode === "spread";
-    var blocks = glossBlocks();
+    var blocks = glossBlocks(MAIN_TERMS);
     var split = 0;
     for (var i = 0; i < blocks.length; i++) { if (blocks[i].kind === "letter" && blocks[i].letter > "M") { split = i; break; } }
     var g1 = paginate(host, mode, blocks.slice(0, split));
     var g2 = paginate(host, mode, blocks.slice(split));
+    var g3 = paginate(host, mode, glossBlocks(DEV_TERMS), "dev");
 
     var P = []; // { id, render(side, folio), folio, label, targets }
     P.push({ id: "cover", label: "Front cover", render: function () { return cover(); } });
@@ -624,6 +650,9 @@ window.PD = (function () {
     P.push({ id: "plate-ethics", folio: "S" + ETHICS_NUM, label: "Study: consent and dignity", fn: ethicsLeft });
     P.push({ id: "plate-ethics-2", folio: "S" + (ETHICS_NUM + 1), label: "Study: consent and dignity", fn: ethicsRight });
     addGloss(g2);
+    pad(); // the development section opens on a left-hand page
+    n++; P.push({ id: "development", folio: String(n), label: "Development vocabulary", fn: devOpener });
+    addGloss(g3);
     pad(); // quick reference on a left-hand page
     n++; P.push({ id: "quick-reference", folio: String(n), label: "Quick reference", fn: quickRefPage });
     n++; P.push({ id: "colophon", folio: String(n), label: "About and contact", fn: colophonPage });
@@ -635,7 +664,7 @@ window.PD = (function () {
       T[p.id] = idx; folios[p.id] = p.folio;
       if (p.kind === "gloss") {
         p.g.slugs.forEach(function (s) { if (!(s in T)) T[s] = idx; });
-        p.g.letters.forEach(function (L) { T["letter-" + L.toLowerCase()] = idx; letterPages.push({ letter: L, folio: p.folio }); });
+        if (p.g.section === "main") p.g.letters.forEach(function (L) { T["letter-" + L.toLowerCase()] = idx; letterPages.push({ letter: L, folio: p.folio }); });
       }
     });
     T.index = T.contents;

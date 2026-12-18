@@ -214,6 +214,18 @@ body[data-layout="single"] .body { overflow-y: auto; overscroll-behavior: contai
 .page--left .thumb { left: 0; border-radius: 0 0.45em 0.45em 0; }
 :root[data-mode="dark"] .thumb { color: #062029; }
 
+/* development section */
+.thumb--dev { top: 46%; height: auto; min-height: 0; width: 1.6em; padding: 0.5em 0; background: var(--hot); color: #fff; }
+.thumb--dev span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 0.66em/1 var(--f-label); letter-spacing: 0.12em; }
+:root[data-mode="dark"] .thumb--dev { color: #fff; }
+.sect-tag { margin: -0.35em 0 0.45em; flex: none; font: 700 0.64em/1.3 var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--hot); }
+.page--dev .bl { color: var(--hot); }
+.themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2em 1.4em; }
+.theme .sec-h2 { margin-top: 0.7em; }
+.theme p { margin: 0; font-size: 0.86em; line-height: 1.55; }
+.theme .xref { font-family: var(--f-hw); }
+body[data-layout="single"] .themes { grid-template-columns: minmax(0, 1fr); }
+
 /* =========================== A–Z glossary columns =========================== */
 .gcols {
   flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25em;

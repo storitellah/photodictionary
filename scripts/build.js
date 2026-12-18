@@ -20,7 +20,7 @@ new Function("LUMENARY", body)(LUMENARY);
 const names = new Set(terms.map((t) => t.t.toLowerCase()));
 const problems = [];
 const seen = new Set();
-const cats = ["exposure", "light", "optics", "composition", "colour", "digital", "gear", "film", "genre", "business", "history", "social", "ethics"];
+const cats = ["exposure", "light", "optics", "composition", "colour", "digital", "gear", "film", "genre", "business", "history", "social", "ethics", "development"];
 for (const t of terms) {
   if (seen.has(t.t.toLowerCase())) problems.push(`duplicate headword: ${t.t}`);
   seen.add(t.t.toLowerCase());
