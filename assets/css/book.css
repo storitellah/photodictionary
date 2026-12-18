@@ -281,7 +281,8 @@ body[data-layout="single"] .gcol { font-size: 0.92em; }
 .cols { flex: 1; min-height: 0; column-count: 2; column-gap: 1.4em; column-rule: 1px solid var(--rule-soft); column-fill: balance; font-size: 0.8em; line-height: 1.36; hyphens: auto; -webkit-hyphens: auto; }
 body[data-layout="single"] .cols { column-count: 1; flex: none; font-size: 0.9em; }
 .head { margin-bottom: 0.7em; }
-.hwline { margin: 0 0 0.25em; text-indent: -0.9em; padding-left: 0.9em; }
+.hwline { margin: 0 0 0.25em; text-indent: -0.9em; padding-left: 0.9em; break-inside: avoid; break-after: avoid; }
+.sense { break-inside: avoid; }
 .head .hw { font-size: 1.36em; }
 .sense { margin: 0 0 0.35em; padding-left: 0.9em; text-indent: -0.9em; }
 .runon { margin: 0.1em 0 0.3em; }

@@ -23,6 +23,11 @@
     if (save) writePref("pd-theme", t);
   }
   applyTheme(readPref("pd-theme", systemTheme()), false);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var follow = function () { if (!readPref("pd-theme", "")) applyTheme(systemTheme(), false); };
+    if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
+  }
   document.querySelector(".theme-switch").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-theme-choice]");
     if (b) applyTheme(b.getAttribute("data-theme-choice"), true);
@@ -49,34 +54,62 @@
     if (!AC) return null;
     try {
       actx = new AC();
-      noiseBuf = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.6), actx.sampleRate);
-      var d = noiseBuf.getChannelData(0), last = 0;
-      for (var i = 0; i < d.length; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.6 + last * 3; }
+      // pink noise (Paul Kellet's filter): softer and more "airy" than white noise
+      noiseBuf = actx.createBuffer(1, Math.floor(actx.sampleRate * 1.2), actx.sampleRate);
+      var d = noiseBuf.getChannelData(0), b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (var i = 0; i < d.length; i++) {
+        var w = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.96900 * b2 + w * 0.1538520;
+        b3 = 0.86650 * b3 + w * 0.3104856; b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980;
+        d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+      }
     } catch (e) { actx = null; }
     return actx;
   }
-  /* A paper rustle: filtered noise with a falling band, then a soft landing tap. */
+  /* smooth rise-and-fall envelope, so the sound swells open and fades without clicks */
+  function swell(n, peak, at) {
+    var c = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      var x = i / (n - 1), y = x < at ? Math.sin((x / at) * Math.PI / 2) : Math.cos(((x - at) / (1 - at)) * Math.PI / 2);
+      c[i] = Math.max(0.0001, peak * y * y);
+    }
+    return c;
+  }
+  /* A soft page turn: an airy swish that travels right to left, a light paper flutter,
+     and a quiet settle as the page lands. strength < 1 gives shorter riffles for jumps. */
   function rustle(strength, delay) {
     if (!soundOn) return;
     var ac = audio();
     if (!ac) return;
     if (ac.state === "suspended") ac.resume();
-    var t = ac.currentTime + (delay || 0), s = strength || 1, dur = 0.34 * Math.max(0.5, s);
+    var s = strength || 1, t = ac.currentTime + 0.01 + (delay || 0), dur = 0.32 + 0.26 * s;
     var src = ac.createBufferSource(); src.buffer = noiseBuf;
-    var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.9;
-    bp.frequency.setValueAtTime(3200, t); bp.frequency.exponentialRampToValueAtTime(700, t + dur);
-    var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 250;
-    var g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.32 * s, t + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.12 * s, t + dur * 0.6);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(ac.destination);
-    src.start(t); src.stop(t + dur + 0.02);
-    var o = ac.createOscillator(), og = ac.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(110, t + dur * 0.85); o.frequency.exponentialRampToValueAtTime(60, t + dur + 0.12);
-    og.gain.setValueAtTime(0.0001, t + dur * 0.85); og.gain.exponentialRampToValueAtTime(0.09 * s, t + dur * 0.9); og.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.14);
-    o.connect(og); og.connect(ac.destination); o.start(t + dur * 0.85); o.stop(t + dur + 0.16);
+    src.playbackRate.value = 0.9 + Math.random() * 0.2; // each turn sounds slightly different
+    var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 220;
+    var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.5;
+    lp.frequency.setValueAtTime(1400, t); lp.frequency.linearRampToValueAtTime(3000, t + dur * 0.45); lp.frequency.linearRampToValueAtTime(1100, t + dur);
+    var flutter = ac.createGain(); flutter.gain.value = 0.8;
+    var lfo = ac.createOscillator(), lfoGain = ac.createGain();
+    lfo.frequency.value = 16 + Math.random() * 6; lfoGain.gain.value = 0.2;
+    lfo.connect(lfoGain); lfoGain.connect(flutter.gain);
+    var env = ac.createGain(); env.gain.value = 0.0001;
+    env.gain.setValueCurveAtTime(swell(64, 0.16 * s, 0.42), t, dur);
+    var out = env;
+    if (ac.createStereoPanner) {
+      var pan = ac.createStereoPanner();
+      pan.pan.setValueAtTime(0.35, t); pan.pan.linearRampToValueAtTime(-0.35, t + dur);
+      env.connect(pan); out = pan;
+    }
+    src.connect(hp); hp.connect(lp); lp.connect(flutter); flutter.connect(env); out.connect(ac.destination);
+    src.start(t, Math.random() * 0.4, dur + 0.05); lfo.start(t); lfo.stop(t + dur + 0.05);
+    // the page settling: a very short, low, quiet brush of paper
+    var src2 = ac.createBufferSource(); src2.buffer = noiseBuf;
+    var lp2 = ac.createBiquadFilter(); lp2.type = "lowpass"; lp2.frequency.value = 900;
+    var g2 = ac.createGain(); g2.gain.value = 0.0001;
+    var t2 = t + dur * 0.88;
+    g2.gain.setValueCurveAtTime(swell(32, 0.07 * s, 0.25), t2, 0.09);
+    src2.connect(lp2); lp2.connect(g2); g2.connect(ac.destination);
+    src2.start(t2, 0.5, 0.11);
   }
 
   /* =============================== state =============================== */

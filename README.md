@@ -2,13 +2,13 @@
 
 Written by **Brian Otieno**. An illustrated flipbook dictionary of photography, laid out like a printed learner's dictionary: guide words and folios in the running heads, justified two-column entries, thumb-index tabs for each letter, and a pronunciation key along the foot of every page.
 
-**446 entries**, each with a pronunciation (British IPA), part of speech, grammar code, subject label, an **IN SHORT** sense in plain English, a **TECHNICAL** sense, examples and cross-references. Coverage includes:
+**474 entries**, each with a pronunciation (British IPA), part of speech, grammar code, subject label, an **IN SHORT** sense in plain English, a **TECHNICAL** sense, examples and cross-references. Coverage includes:
 
 - exposure, light, optics, composition, colour, digital imaging, equipment, film and the darkroom, genres, and business and rights
 - **history and vintage processes**: heliograph, calotype, albumen and salt prints, ambrotype, tintype, carte de visite, dry plate, autochrome, Kodachrome, platinum and gum prints, pictorialism, Group f/64 and more
 - **social media and mobile**: computational photography, night and portrait modes, HEIF, reels, stories, carousels, alt text, Content Credentials (C2PA), deepfakes, AI-generated images and more
 - **ethics, consent and NGO practice**: informed consent, assent, dignity, do no harm, safeguarding, community-led storytelling, participatory photography, photovoice, the Dóchas Code, poverty porn, saviourism, trauma-informed photography and more
-- **development and humanitarian vocabulary** (its own section near the end of the book): resilience, urban resilience, shocks and stresses, disaster risk reduction, the Sendai Framework, climate adaptation, loss and damage, the SDGs, localisation, accountability to affected populations, theory of change, monitoring and evaluation, photo briefs, donor visibility and more
+- **development and humanitarian vocabulary** (its own section near the end of the book): resilience, urban resilience, urban planning, gentrification, security of tenure, forced eviction, placemaking, shocks and stresses, disaster risk reduction, the Sendai Framework, climate adaptation, loss and damage, the SDGs, localisation, accountability to affected populations, theory of change, monitoring and evaluation, photo briefs, donor visibility and more
 
 Eighteen **study pages** in the middle of the book illustrate eight composition techniques (depth of field, framing, golden ratio, juxtaposition, leading lines, negative space, rule of thirds, symmetry) and set out a consent pathway for photographing people.
 

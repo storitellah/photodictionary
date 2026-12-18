@@ -181,19 +181,220 @@ window.PD_COVERS = (function () {
     return out;
   }
 
+
+  /* =====================================================================
+     Gilt-on-cloth family: Victorian publisher's bindings with a gilt border,
+     beaded rules, a cream medallion with line art, and spaced Roman capitals.
+     ===================================================================== */
+  var ROMAN = "Cinzel, 'Libre Baskerville', Georgia, serif";
+  function giltDefs(id, cloth, weave) {
+    return '<defs>' +
+      '<linearGradient id="gilt-' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#f3dc95"/><stop offset="0.35" stop-color="#c99a3b"/><stop offset="0.6" stop-color="#ecd287"/><stop offset="1" stop-color="#a97a26"/></linearGradient>' +
+      '<pattern id="weave-' + id + '" width="6" height="6" patternUnits="userSpaceOnUse">' +
+      '<rect width="6" height="6" fill="' + cloth + '"/><path d="M0 6L6 0M-1 1L1 -1M5 7L7 5" stroke="' + weave + '" stroke-width="0.7" opacity="0.5"/></pattern>' +
+      '<radialGradient id="glow-' + id + '" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.07"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/></radialGradient>' +
+      "</defs>";
+  }
+  function clothBg(id) {
+    return '<rect width="' + W + '" height="' + H + '" fill="url(#weave-' + id + ')"/><rect width="' + W + '" height="' + H + '" fill="url(#glow-' + id + ')"/>';
+  }
+  function beadedFrame(inset, g) {
+    var w = W - 2 * inset, h = H - 2 * inset;
+    return '<rect x="' + inset + '" y="' + inset + '" width="' + w + '" height="' + h + '" fill="none" stroke="' + g + '" stroke-width="2.2"/>' +
+      '<rect x="' + (inset + 9) + '" y="' + (inset + 9) + '" width="' + (w - 18) + '" height="' + (h - 18) + '" fill="none" stroke="' + g + '" stroke-width="4" stroke-dasharray="12 4 3 4"/>' +
+      '<rect x="' + (inset + 18) + '" y="' + (inset + 18) + '" width="' + (w - 36) + '" height="' + (h - 36) + '" fill="none" stroke="' + g + '" stroke-width="1.4"/>';
+  }
+  /* an "aperture palmette": a fan of petals rising from a small lens, pointing up */
+  function palmette(x, y, rot, k, g) {
+    var petals = [-58, -29, 0, 29, 58].map(function (a) {
+      return '<ellipse cx="0" cy="-13" rx="3.4" ry="10.5" transform="rotate(' + a + ')"/>';
+    }).join("");
+    return '<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + rot + ") scale(" + k + ')" fill="none" stroke="' + g + '" stroke-width="1.5">' +
+      petals + '<circle r="4.6"/><circle r="1.8" fill="' + g + '"/>' +
+      '<path d="M-5 4q-9 3-12-4q-1-5 4-5M5 4q9 3 12-4q1-5-4-5"/></g>';
+  }
+  /* palmettes all round a band, joined by a gently waving gilt stem */
+  function palmetteBorder(inset, step, g) {
+    var x0 = inset, y0 = inset, x1 = W - inset, y1 = H - inset, out = "", stem = "";
+    function side(ax, ay, bx, by, rot, outward) {
+      var len = Math.hypot(bx - ax, by - ay), n = Math.max(2, Math.round(len / step)), ux = (bx - ax) / len, uy = (by - ay) / len;
+      var nx = outward[0], ny = outward[1];
+      for (var i = 1; i < n; i++) {
+        var px = ax + ux * len * i / n, py = ay + uy * len * i / n;
+        out += palmette(px - nx * 4, py - ny * 4, rot, 1.05, g);
+        var qx = ax + ux * len * (i - 0.5) / n, qy = ay + uy * len * (i - 0.5) / n, sgn = i % 2 ? 1 : -1;
+        stem += (i === 1 ? "M" + (ax + ux * len / n * 0.25) + " " + (ay + uy * len / n * 0.25) : "") +
+          "Q" + (qx + nx * 10 * sgn).toFixed(1) + " " + (qy + ny * 10 * sgn).toFixed(1) + " " + (px - nx * 2).toFixed(1) + " " + (py - ny * 2).toFixed(1);
+      }
+    }
+    side(x0, y0, x1, y0, 0, [0, -1]);
+    side(x1, y0, x1, y1, 90, [1, 0]);
+    side(x1, y1, x0, y1, 180, [0, 1]);
+    side(x0, y1, x0, y0, 270, [-1, 0]);
+    [[x0, y0, 315], [x1, y0, 45], [x1, y1, 135], [x0, y1, 225]].forEach(function (c) { out += palmette(c[0], c[1], c[2], 1.4, g); });
+    return '<path d="' + stem + '" fill="none" stroke="' + g + '" stroke-width="1.3" opacity="0.85"/>' + out;
+  }
+  function medallion(cx, cy, r, g, paper, art, ink) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 12) + '" fill="none" stroke="' + g + '" stroke-width="7" stroke-dasharray="7 5"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 3) + '" fill="none" stroke="' + g + '" stroke-width="1.5"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + paper + '"/>' +
+      '<g transform="translate(' + (cx - 100 * r / 100) + " " + (cy - 100 * r / 100) + ") scale(" + (r / 100) + ')" fill="none" stroke="' + ink + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + art + "</g>";
+  }
+  function giltTitle(g, topY, botY, author) {
+    return '<g text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600">' +
+      '<text x="' + W / 2 + '" y="' + topY + '" font-size="33" letter-spacing="3">THE DICTIONARY</text>' +
+      '<text x="' + W / 2 + '" y="' + botY + '" font-size="33" letter-spacing="3">OF PHOTOGRAPHY</text>' +
+      '<text x="' + W / 2 + '" y="' + (botY + 46) + '" font-size="18" letter-spacing="8">' + (author || "BRIAN OTIENO") + "</text></g>";
+  }
+
+  /* ---- medallion artworks (drawn in a 200 × 200 box) ---- */
+  var ART = {
+    /* a classical profile whose eye is a camera lens */
+    lensProfile: '<path d="M62 42C80 20 126 22 139 50C143 60 141 70 142 76C143 81 147 84 153 95C155 99 151 101 146 102C147 107 150 109 148 113C146 115 148 118 146 121C143 125 145 133 141 139C137 144 126 146 119 147L119 178"/>' +
+      '<path d="M62 42C49 60 50 90 62 108C70 120 81 128 87 141L89 178"/>' +
+      '<path d="M96 101C91 93 99 86 105 92C109 98 105 108 99 108"/>' +
+      '<circle cx="128" cy="80" r="9.5"/><circle cx="128" cy="80" r="5.5"/><circle cx="128" cy="80" r="1.8" fill="currentColor"/>' +
+      '<path d="M70 38q6-9 14-4M86 30q8-8 16-2M104 28q9-5 15 3M66 52q-4-9 5-12M60 70q-6-6 0-13M120 33q8 2 9 10"/>' +
+      '<path d="M124 70l-6-4M140 72l5-5M128 68v-6"/>' +
+      '<path id="arcH" d="M150 160A70 70 0 0 0 172 70" stroke="none"/><text font-family="' + ROMAN + '" font-size="10" letter-spacing="3" fill="currentColor" stroke="none"><textPath href="#arcH">HUMANITAS</textPath></text>',
+    /* two faces in conversation, a lens between them (figure and ground) */
+    dialogue: (function () {
+      var face = '<path d="M139 30C143 44 141 58 142 66C143 71 147 74 153 85C155 89 151 91 146 92C147 97 150 99 148 103C146 105 148 108 146 111C143 115 145 123 141 129C137 134 126 136 119 137L119 176"/><path d="M139 30C120 18 96 20 82 36"/><path d="M119 176H82"/>';
+      return '<g transform="translate(-64 4)">' + face + '</g><g transform="translate(264 4) scale(-1 1)">' + face + "</g>" +
+        '<circle cx="100" cy="46" r="11"/><circle cx="100" cy="46" r="5.5"/><circle cx="100" cy="46" r="1.8" fill="currentColor" stroke="none"/>' +
+        '';
+    })(),
+    /* two hands making a frame around a small scene */
+    handsFrame: '<path d="M40 150V70h14v66h56"/><path d="M40 70c-4-8 2-14 8-10M54 70v-8c0-5 7-5 7 0v8M40 150c-8 2-14-4-10-10l10-6"/>' +
+      '<path d="M54 136h52c6 0 6 7 0 7H54M54 143h48c6 0 6 7 0 7"/>' +
+      '<path d="M160 50v80h-14V64H90"/><path d="M160 130c4 8-2 14-8 10M146 130v8c0 5-7 5-7 0v-8M160 50c8-2 14 4 10 10l-10 6"/>' +
+      '<path d="M146 64H94c-6 0-6-7 0-7h52M146 57H98c-6 0-6-7 0-7"/>' +
+      '<path d="M62 118q20-14 38-6t36-8" stroke-width="1.6"/><circle cx="118" cy="88" r="7"/>' +
+      '<circle cx="84" cy="102" r="3.2" fill="currentColor" stroke="none"/><path d="M84 106v10M84 109l-4 4M84 109l4 4M84 116l-3 6M84 116l3 6" stroke-width="1.6"/>',
+    /* three generations seen through a hexagonal aperture */
+    family: '<path d="M100 28L162 64V136L100 172L38 136V64Z"/><path d="M100 28L128 44M162 64L148 92M162 136L128 156M100 172L72 156M38 136L52 108M38 64L72 44" stroke-width="1.4"/>' +
+      '<circle cx="74" cy="82" r="10"/><path d="M58 140V112q0-14 16-14t16 14v28"/>' +
+      '<circle cx="128" cy="78" r="11"/><path d="M110 140V108q0-15 18-15t18 15v32"/>' +
+      '<circle cx="101" cy="108" r="7"/><path d="M90 140v-14q0-10 11-10t11 10v14"/>' +
+      '<path d="M90 122l-6 4M112 122l6 4" stroke-width="1.6"/>',
+    /* people holding hands in a ring around a lens */
+    ring: (function () {
+      var s = '<circle cx="100" cy="100" r="24"/><circle cx="100" cy="100" r="15"/><circle cx="100" cy="100" r="5" fill="currentColor" stroke="none"/>';
+      for (var i = 0; i < 12; i++) {
+        var a = i * 30 * Math.PI / 180, hx = 100 + Math.cos(a) * 74, hy = 100 + Math.sin(a) * 74, bx = 100 + Math.cos(a) * 54, by = 100 + Math.sin(a) * 54;
+        var deg = i * 30 + 90;
+        s += '<g transform="translate(' + bx.toFixed(1) + " " + by.toFixed(1) + ") rotate(" + deg + ')"><circle cx="0" cy="18" r="5.2"/><path d="M0 12V-4M0 -4l-5 10M0 -4l5 10M0 6l-11 -3M0 6l11 -3"/></g>';
+      }
+      return s;
+    })()
+  };
+
+  /* ---- E. Gilt medallion (closest to the reference binding) ---- */
+  function giltMedallion(back) {
+    var id = "gm", g = "url(#gilt-gm)", out = giltDefs(id, "#1f3d6b", "#2d528a") + clothBg(id);
+    out += palmetteBorder(50, 74, g) + beadedFrame(92, g);
+    if (back) return out + medallion(W / 2, H * 0.18, 34, g, "#efe6cf", ART.lensProfile, "#1f3d6b");
+    out += giltTitle(g, 232, H - 232, "BRIAN OTIENO");
+    out += medallion(W / 2, H / 2 - 30, 108, g, "#efe6cf", ART.lensProfile, "#1f3d6b");
+    return out;
+  }
+  /* ---- F. Lexicon frieze: the border is spelled out in terms from the book ---- */
+  var WORDS = ["APERTURE", "BOKEH", "EXPOSURE", "DEPTH OF FIELD", "GOLDEN HOUR", "CHIAROSCURO", "RULE OF THIRDS", "NEGATIVE SPACE",
+    "LEADING LINES", "CYANOTYPE", "DAGUERREOTYPE", "SILHOUETTE", "CONSENT", "DIGNITY", "LATENT IMAGE", "HALF-TONE", "FRAMING",
+    "CATCHLIGHT", "SYMMETRY", "VISUAL STORYTELLING", "PHOTOVOICE", "RESILIENCE", "KODACHROME", "TINTYPE", "LIGHT"];
+  function frieze(x, y, len, rot, start, g) {
+    var str = "", i = start, cw = 10.8;
+    while ((str.length + WORDS[i % WORDS.length].length + 3) * cw < len) { str += (str ? " · " : "") + WORDS[i % WORDS.length]; i++; }
+    return { svg: '<text transform="translate(' + x + " " + y + ") rotate(" + rot + ')" text-anchor="middle" font-family="' + ROMAN + '" font-size="14.5" font-weight="600" fill="' + g + '" textLength="' + (len - 8) + '" lengthAdjust="spacing">' + str + "</text>", next: i };
+  }
+  function lexicon(back) {
+    var id = "lx", g = "url(#gilt-lx)", out = giltDefs(id, "#5a1a22", "#74283a") + clothBg(id);
+    var a = 44, b = 76, mid = (a + b) / 2 + 5, x0 = a, x1 = W - a, y0 = a, y1 = H - a, corner = 34;
+    out += '<rect x="' + a + '" y="' + a + '" width="' + (W - 2 * a) + '" height="' + (H - 2 * a) + '" fill="none" stroke="' + g + '" stroke-width="2"/>';
+    out += '<rect x="' + b + '" y="' + b + '" width="' + (W - 2 * b) + '" height="' + (H - 2 * b) + '" fill="none" stroke="' + g + '" stroke-width="2"/>';
+    var t1 = frieze(W / 2, (a + b) / 2 + 5, W - 2 * a - 2 * corner, 0, 0, g);
+    var t2 = frieze(W - (a + b) / 2 - 5, H / 2, H - 2 * a - 2 * corner, 90, t1.next, g);
+    var t3 = frieze(W / 2, H - (a + b) / 2 - 5, W - 2 * a - 2 * corner, 180, t2.next, g);
+    var t4 = frieze((a + b) / 2 + 5, H / 2, H - 2 * a - 2 * corner, 270, t3.next, g);
+    out += t1.svg + t2.svg + t3.svg + t4.svg;
+    [[a, a], [W - b, a], [W - b, H - b], [a, H - b]].forEach(function (c) {
+      out += '<rect x="' + c[0] + '" y="' + c[1] + '" width="' + (b - a) + '" height="' + (b - a) + '" fill="#5a1a22" stroke="' + g + '" stroke-width="2"/>' + icon("aperture", c[0] + (b - a) / 2, c[1] + (b - a) / 2, 22, g, 1.6);
+    });
+    out += beadedFrame(98, g);
+    if (back) return out + medallion(W / 2, H * 0.18, 34, g, "#f0e4cc", ART.dialogue, "#5a1a22");
+    out += giltTitle(g, 236, H - 236, "BRIAN OTIENO");
+    out += medallion(W / 2, H / 2 - 30, 106, g, "#f0e4cc", ART.dialogue, "#5a1a22");
+    return out;
+  }
+  /* ---- G. Contact sheet: a border of film frames, each holding a person ---- */
+  function contactSheet(back) {
+    var id = "cs", g = "url(#gilt-cs)", out = giltDefs(id, "#1f3b2e", "#2e5442") + clothBg(id);
+    var a = 40, b = 96, sprk = "";
+    out += '<path fill-rule="evenodd" fill="' + g + '" opacity="0.18" d="M' + a + " " + a + "H" + (W - a) + "V" + (H - a) + "H" + a + "Z M" + b + " " + b + "H" + (W - b) + "V" + (H - b) + "H" + b + 'Z"/>';
+    out += '<rect x="' + a + '" y="' + a + '" width="' + (W - 2 * a) + '" height="' + (H - 2 * a) + '" fill="none" stroke="' + g + '" stroke-width="2"/><rect x="' + b + '" y="' + b + '" width="' + (W - 2 * b) + '" height="' + (H - 2 * b) + '" fill="none" stroke="' + g + '" stroke-width="2"/>';
+    // sprocket holes along both edges of the strip
+    perimeter(a + 8, 18).forEach(function (p) { sprk += '<rect x="' + (p[0] - 3) + '" y="' + (p[1] - 3) + '" width="6" height="6" rx="1.2"/>'; });
+    perimeter(b - 8, 18).forEach(function (p) { sprk += '<rect x="' + (p[0] - 3) + '" y="' + (p[1] - 3) + '" width="6" height="6" rx="1.2"/>'; });
+    out += '<g fill="' + g + '">' + sprk + "</g>";
+    var figs = [
+      '<circle cx="0" cy="-7" r="4"/><path d="M-7 10v-6q0-6 7-6t7 6v6"/>',
+      '<circle cx="-5" cy="-6" r="3.6"/><circle cx="5" cy="-3" r="2.8"/><path d="M-11 10v-6q0-6 6-6t6 6v6M1 10v-4q0-4 4-4t4 4v4"/>',
+      '<circle cx="-2" cy="-7" r="3.6"/><path d="M-8 10v-6q0-6 6-6t6 6v6M6 -2l3 12"/>',
+      '<circle cx="0" cy="-7" r="4"/><path d="M-7 10v-6q0-6 7-6t7 6v6M-9 -2h18"/>'
+    ];
+    perimeter((a + b) / 2, 62).forEach(function (p, i) {
+      out += '<rect x="' + (p[0] - 18) + '" y="' + (p[1] - 14) + '" width="36" height="28" rx="2" fill="none" stroke="' + g + '" stroke-width="1.6"/>';
+      out += '<g transform="translate(' + p[0] + " " + p[1] + ')" fill="none" stroke="' + g + '" stroke-width="1.5" stroke-linecap="round">' + figs[i % figs.length] + "</g>";
+    });
+    out += beadedFrame(110, g);
+    if (back) return out + medallion(W / 2, H * 0.18, 34, g, "#efe8d6", ART.family, "#1f3b2e");
+    out += giltTitle(g, 250, H - 248, "BRIAN OTIENO");
+    out += medallion(W / 2, H / 2 - 30, 100, g, "#efe8d6", ART.family, "#1f3b2e");
+    return out;
+  }
+  /* ---- H. Circle of light: people in a ring around the lens ---- */
+  function circleOfLight(back) {
+    var id = "cl", g = "url(#gilt-cl)", out = giltDefs(id, "#23222a", "#34323d") + clothBg(id), i;
+    // radiating rays behind the medallion
+    var cx = W / 2, cy = H / 2 - 30, rays = "";
+    for (i = 0; i < 48; i++) { var an = i * 7.5 * Math.PI / 180; rays += "M" + (cx + Math.cos(an) * 140).toFixed(1) + " " + (cy + Math.sin(an) * 140).toFixed(1) + "L" + (cx + Math.cos(an) * (i % 2 ? 175 : 196)).toFixed(1) + " " + (cy + Math.sin(an) * (i % 2 ? 175 : 196)).toFixed(1); }
+    out += beadedFrame(44, g);
+    // meander-like border made of film perforations and small suns
+    perimeter(92, 40).forEach(function (p, k) {
+      out += k % 2 ? '<rect x="' + (p[0] - 7) + '" y="' + (p[1] - 5) + '" width="14" height="10" rx="2" fill="none" stroke="' + g + '" stroke-width="1.5"/>' : icon("sun", p[0], p[1], 20, g, 1.5);
+    });
+    out += '<rect x="110" y="110" width="' + (W - 220) + '" height="' + (H - 220) + '" fill="none" stroke="' + g + '" stroke-width="1.4"/>';
+    if (back) return out + medallion(W / 2, H * 0.2, 34, g, "#ece6d8", ART.ring, "#23222a");
+    out += '<path d="' + rays + '" stroke="' + g + '" stroke-width="2" stroke-linecap="round" opacity="0.8"/>';
+    out += giltTitle(g, 210, H - 196, "BRIAN OTIENO");
+    out += medallion(cx, cy, 116, g, "#ece6d8", ART.ring, "#23222a");
+    return out;
+  }
+
   var OPTIONS = [
     { id: "kitenge", name: "Kitenge band", note: "Deep teal cloth with an ochre sawtooth band; camera, lens, film and flash doodles set in diamond medallions, aperture marks at the corners.", draw: kitenge },
     { id: "beadwork", name: "Beadwork", note: "Charcoal ground framed by three rows of bead-like dots in red, white, ochre and teal, with doodles in round medallions.", draw: beadwork },
     { id: "mudcloth", name: "Mudcloth marks", note: "Dark earth ground with hand-drawn off-white dashes, crosses and dots, and loose line doodles that feel made by hand.", draw: mudcloth },
-    { id: "totem", name: "Ochre totems", note: "Burnt-ochre cover with carved-style side panels stacking photo doodles between chevrons, and triangle friezes top and bottom.", draw: totem }
+    { id: "totem", name: "Ochre totems", note: "Burnt-ochre cover with carved-style side panels stacking photo doodles between chevrons, and triangle friezes top and bottom.", draw: totem },
+    { id: "gilt-medallion", name: "Gilt medallion", fluid: true, family: "gilt", cloth: "#1f3d6b", paper: "#efe6cf", note: "Closest to your reference: navy cloth, a gilt border of aperture palmettes on a waving stem, beaded rules, and a cream medallion with a classical profile whose eye is a camera lens, lettered HUMANITAS.", draw: giltMedallion },
+    { id: "lexicon", name: "Lexicon frieze", fluid: true, family: "gilt", cloth: "#5a1a22", paper: "#f0e4cc", note: "Oxblood cloth whose border is spelled out in gilt with terms from the book (aperture, bokeh, chiaroscuro, consent, dignity and more), aperture corner blocks, and a medallion of two faces in conversation with a lens between them.", draw: lexicon },
+    { id: "contact-sheet", name: "Contact sheet", fluid: true, family: "gilt", cloth: "#1f3b2e", paper: "#efe8d6", note: "Bottle-green cloth with a gilt film-strip border, each frame holding a person, couple, elder or child, and a medallion of three generations seen through a hexagonal aperture.", draw: contactSheet },
+    { id: "circle-of-light", name: "Circle of light", fluid: true, family: "gilt", cloth: "#23222a", paper: "#ece6d8", note: "Charcoal cloth with a border of suns and film perforations; gilt rays burst from a medallion of twelve people holding hands around a lens.", draw: circleOfLight }
   ];
 
+  var serial = 0;
+  /* give every id inside one drawing a unique suffix, so several covers can share a page */
+  function uniq(svg) {
+    var n = ++serial;
+    return svg.replace(/id="([^"]+)"/g, 'id="$1-' + n + '"').replace(/url\(#([^)]+)\)/g, "url(#$1-" + n + ")").replace(/href="#([^"]+)"/g, 'href="#$1-' + n + '"');
+  }
   function render(id, label, back, aspect) {
     var o = OPTIONS.filter(function (x) { return x.id === id; })[0] || OPTIONS[0];
-    H = Math.round(W / (aspect && o.id === "mudcloth" ? aspect : 0.7));
+    H = Math.round(W / (aspect && (o.id === "mudcloth" || o.fluid) ? aspect : 0.7));
     return '<svg class="cover-art" viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" ' +
       (back ? 'aria-hidden="true"' : 'role="img" aria-label="' + (label || "Cover: The Dictionary of Photography by Brian Otieno") + '"') +
-      ' preserveAspectRatio="xMidYMid meet">' + o.draw(back) + "</svg>";
+      ' preserveAspectRatio="xMidYMid meet">' + uniq(o.draw(back)) + "</svg>";
   }
   return { OPTIONS: OPTIONS, render: render, icon: icon, ICONS: ICONS };
 })();

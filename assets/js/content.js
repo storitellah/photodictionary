@@ -596,7 +596,8 @@ window.PD = (function () {
   function devOpener(side, folio) {
     var themes = [
       ["Resilience and risk", ["resilience", "urban-resilience", "shocks-and-stresses", "disaster-risk-reduction", "vulnerability"]],
-      ["Climate and cities", ["climate-adaptation", "climate-justice", "nature-based-solutions", "informal-settlement"]],
+      ["Climate", ["climate-adaptation", "climate-justice", "loss-and-damage", "nature-based-solutions"]],
+      ["Cities and land", ["urban-planning", "gentrification", "informal-settlement", "security-of-tenure", "placemaking"]],
       ["People and rights", ["displacement", "localisation", "accountability-to-affected-populations", "inclusion"]],
       ["Programmes and evidence", ["theory-of-change", "monitoring-and-evaluation", "baseline", "most-significant-change"]],
       ["Commissioning photography", ["photo-brief", "case-study", "donor-visibility", "credit-line"]]
