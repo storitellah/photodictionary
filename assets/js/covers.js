@@ -16,6 +16,16 @@ window.PD_COVERS = (function () {
     tripod: '<rect x="8" y="2.5" width="8" height="5.5" rx="1"/><path d="M12 8v4M12 12l-6 9.5M12 12l6 9.5M12 12v9.5"/>',
     eye: '<path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3.3"/><circle cx="12" cy="12" r="1"/>',
     tlr: '<rect x="6" y="3.5" width="12" height="18.5" rx="1.4"/><path d="M7 3.5l1.6-2h6.8l1.6 2M6 11.9h12M18 13.5h1.8v2.5H18"/><circle cx="12" cy="7.7" r="2.6"/><circle cx="12" cy="7.7" r="1"/><circle cx="12" cy="16.6" r="3.4"/><circle cx="12" cy="16.6" r="1.6"/><path d="M7.7 6.3h.9M7.7 9.2h.9"/>',
+    people: '<circle cx="8.5" cy="7.5" r="3"/><circle cx="16" cy="8.5" r="2.5"/><path d="M3 20v-2.5a5.5 5.5 0 0 1 11 0V20M14 20v-2a4 4 0 0 1 7-2.6"/>',
+    group: '<circle cx="12" cy="6.5" r="2.8"/><circle cx="5.5" cy="9" r="2.2"/><circle cx="18.5" cy="9" r="2.2"/><path d="M7.5 20v-3a4.5 4.5 0 0 1 9 0v3M1.5 19v-2a4 4 0 0 1 5-3.8M22.5 19v-2a4 4 0 0 0-5-3.8"/>',
+    heartHand: '<path d="M12 11.5s-4-2.4-4-5a2.2 2.2 0 0 1 4-1.3 2.2 2.2 0 0 1 4 1.3c0 2.6-4 5-4 5z"/><path d="M2.5 15.5h4l3.5 1.5h4.5a1.5 1.5 0 0 1 0 3H10M14.5 18.5l5-2.5a1.5 1.5 0 0 1 2 2.2L15 22H7l-4.5-1.5"/>',
+    house: '<path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
+    seedling: '<path d="M12 21v-9M12 12c0-4 3-6.5 7.5-6.5 0 4.5-3 6.5-7.5 6.5zM12 14c0-3-2.5-5-6.5-5 0 3.5 2.5 5 6.5 5zM7 21h10"/>',
+    drop: '<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+    book: '<path d="M12 6.5C9.5 5 6 4.5 2.5 5v13c3.5-.5 7 0 9.5 1.5 2.5-1.5 6-2 9.5-1.5V5c-3.5-.5-7 0-9.5 1.5zM12 6.5v13"/>',
+    speech: '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H13"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    family: '<circle cx="8" cy="5.5" r="2.6"/><circle cx="16.5" cy="10" r="2"/><path d="M4 21v-8a4 4 0 0 1 8 0v8M13.5 21v-4.5a3 3 0 0 1 6 0V21"/>',
     sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
   };
   var ORDER = ["camera", "aperture", "film", "bulb", "lens", "tripod", "eye", "roll", "sun"];
@@ -250,6 +260,17 @@ window.PD_COVERS = (function () {
 
   /* ---- medallion artworks (drawn in a 200 × 200 box) ---- */
   var ART = {
+    /* a community of all ages gathered under a camera aperture */
+    gathering: (function () {
+      var s = '<circle cx="100" cy="64" r="30"/><path d="M100 50.5L88.3 43.8M111.7 57.3V43.8M111.7 70.8L123.4 64M100 77.5L111.7 84.2M88.3 70.8V84.2M88.3 57.3L76.6 64"/><path d="M100 50.5l11.7 6.8v13.5L100 77.5l-11.7-6.7V57.3z"/>';
+      s += '<path d="M60 64h-14M154 64h-14M100 24v-10M71 35l-7-7M129 35l7-7" stroke-width="1.6"/>';
+      [[44, 128, 7.5, 1], [70, 122, 8.5, 1], [100, 126, 6, 0.75], [130, 120, 8.5, 1], [156, 130, 7, 0.9]].forEach(function (f) {
+        var x = f[0], y = f[1], r = f[2], k = f[3];
+        s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"/><path d="M' + (x - 13 * k) + ' 172v-' + (22 * k).toFixed(1) + 'q0-' + (14 * k).toFixed(1) + " " + (13 * k).toFixed(1) + "-" + (14 * k).toFixed(1) + "t" + (13 * k).toFixed(1) + " " + (14 * k).toFixed(1) + "v" + (22 * k).toFixed(1) + '"/>';
+      });
+      s += '<path d="M57 150h0M83 150h4M113 150h4M143 150h0" stroke-width="2.6"/>';
+      return s;
+    })(),
     /* a classical profile whose eye is a camera lens */
     lensProfile: '<path d="M62 42C80 20 126 22 139 50C143 60 141 70 142 76C143 81 147 84 153 95C155 99 151 101 146 102C147 107 150 109 148 113C146 115 148 118 146 121C143 125 145 133 141 139C137 144 126 146 119 147L119 178"/>' +
       '<path d="M62 42C49 60 50 90 62 108C70 120 81 128 87 141L89 178"/>' +
@@ -372,6 +393,54 @@ window.PD_COVERS = (function () {
     return out;
   }
 
+
+  /* ---- I. Community (in use): gilt on navy, a border and an orbit of photography and
+     community icons, the title on one line ---- */
+  var PHOTO_I = ["camera", "aperture", "film", "lens", "bulb", "tripod", "roll", "sun"];
+  var PEOPLE_I = ["group", "heartHand", "house", "family", "seedling", "speech", "people", "drop", "book", "globe"];
+  function mixedIcon(i) { return i % 2 ? PEOPLE_I[(i >> 1) % PEOPLE_I.length] : PHOTO_I[(i >> 1) % PHOTO_I.length]; }
+  function sprig(x, y, g) {
+    return '<path d="M' + x + " " + (y - 5) + "l2.2 5-2.2 5-2.2-5z M" + (x - 5) + " " + y + "l5 2.2 5-2.2-5-2.2z" + '" fill="' + g + '"/>';
+  }
+  function community(back) {
+    var id = "cm", g = "url(#gilt-cm)", gl = "#e2c070", out = giltDefs(id, "#1f3d6b", "#2d528a") + clothBg(id);
+    var a = 26, b = 112, mid = (a + b) / 2;
+    out += '<rect x="' + a + '" y="' + a + '" width="' + (W - 2 * a) + '" height="' + (H - 2 * a) + '" fill="none" stroke="' + g + '" stroke-width="2.4"/>';
+    out += '<rect x="' + (a + 7) + '" y="' + (a + 7) + '" width="' + (W - 2 * a - 14) + '" height="' + (H - 2 * a - 14) + '" fill="none" stroke="' + g + '" stroke-width="1.1"/>';
+    // the icon band: every icon in a gilt ring, a small star between neighbours
+    var pts = perimeter(mid, 66), k = 0;
+    pts.forEach(function (p, i) {
+      var corner = isCorner(p, mid);
+      if (corner) {
+        out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="28" fill="#1f3d6b" stroke="' + g + '" stroke-width="2"/>' + icon("aperture", p[0], p[1], 34, gl, 1.6);
+      } else {
+        out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="21" fill="none" stroke="' + g + '" stroke-width="1.3"/>' + icon(mixedIcon(k++), p[0], p[1], 24, gl, 1.6);
+      }
+      var q = pts[(i + 1) % pts.length];
+      out += sprig((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, g);
+    });
+    out += beadedFrame(b, g);
+    var cx = W / 2, cy = Math.round(H / 2) + 6;
+    if (back) return out + medallion(cx, Math.round(H * 0.2), 34, g, "#efe6cf", ART.gathering, "#1f3d6b");
+    // title on one line, fitted to the inner frame, with ornamental rules
+    var tw = W - 2 * (b + 34), ty = Math.round(b + 18 + (cy - 190 - b - 18) * 0.5) + 8;
+    out += '<text x="' + cx + '" y="' + ty + '" text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600" font-size="20" textLength="' + tw + '" lengthAdjust="spacing">THE DICTIONARY OF PHOTOGRAPHY</text>';
+    out += '<path d="M' + (cx - 120) + " " + (ty + 22) + "h100M" + (cx + 20) + " " + (ty + 22) + 'h100" stroke="' + gl + '" stroke-width="1.3"/>' + sprig(cx, ty + 22, g);
+    // orbit of icons round the medallion
+    var R = 160, n = 12, i;
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + g + '" stroke-width="1" stroke-dasharray="2 6" stroke-linecap="round"/>';
+    for (i = 0; i < n; i++) {
+      var an = (i / n) * Math.PI * 2 - Math.PI / 2, x = cx + Math.cos(an) * R, y = cy + Math.sin(an) * R;
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="20" fill="#1f3d6b" stroke="' + g + '" stroke-width="1.5"/>' + icon(mixedIcon(i + 5), x, y, 24, gl, 1.6);
+    }
+    out += medallion(cx, cy, 98, g, "#efe6cf", ART.gathering, "#1f3d6b");
+    // author, mirrored below the orbit
+    var ay = H - (ty - 0) + 0;
+    out += '<path d="M' + (cx - 120) + " " + (ay - 34) + "h100M" + (cx + 20) + " " + (ay - 34) + 'h100" stroke="' + gl + '" stroke-width="1.3"/>' + sprig(cx, ay - 34, g);
+    out += '<text x="' + cx + '" y="' + ay + '" text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600" font-size="18" letter-spacing="8">BRIAN OTIENO</text>';
+    return out;
+  }
+
   var OPTIONS = [
     { id: "kitenge", name: "Kitenge band", note: "Deep teal cloth with an ochre sawtooth band; camera, lens, film and flash doodles set in diamond medallions, aperture marks at the corners.", draw: kitenge },
     { id: "beadwork", name: "Beadwork", note: "Charcoal ground framed by three rows of bead-like dots in red, white, ochre and teal, with doodles in round medallions.", draw: beadwork },
@@ -380,6 +449,7 @@ window.PD_COVERS = (function () {
     { id: "gilt-medallion", name: "Gilt medallion", fluid: true, family: "gilt", cloth: "#1f3d6b", paper: "#efe6cf", note: "Closest to your reference: navy cloth, a gilt border of aperture palmettes on a waving stem, beaded rules, and a cream medallion with a classical profile whose eye is a camera lens, lettered HUMANITAS.", draw: giltMedallion },
     { id: "lexicon", name: "Lexicon frieze", fluid: true, family: "gilt", cloth: "#5a1a22", paper: "#f0e4cc", note: "Oxblood cloth whose border is spelled out in gilt with terms from the book (aperture, bokeh, chiaroscuro, consent, dignity and more), aperture corner blocks, and a medallion of two faces in conversation with a lens between them.", draw: lexicon },
     { id: "contact-sheet", name: "Contact sheet", fluid: true, family: "gilt", cloth: "#1f3b2e", paper: "#efe8d6", note: "Bottle-green cloth with a gilt film-strip border, each frame holding a person, couple, elder or child, and a medallion of three generations seen through a hexagonal aperture.", draw: contactSheet },
+    { id: "community", name: "Community", fluid: true, family: "gilt", note: "Navy cloth with a gilt border and an orbit of photography and community icons around a medallion of people of all ages gathered under a camera aperture; the title on one line.", draw: community },
     { id: "circle-of-light", name: "Circle of light", fluid: true, family: "gilt", cloth: "#23222a", paper: "#ece6d8", note: "Charcoal cloth with a border of suns and film perforations; gilt rays burst from a medallion of twelve people holding hands around a lens.", draw: circleOfLight }
   ];
 

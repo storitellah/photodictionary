@@ -474,7 +474,7 @@ window.PD = (function () {
   /* ===================================================================
      Front and back matter
      =================================================================== */
-  var COVER_ID = "gilt-medallion";
+  var COVER_ID = "community";
   function pageAspect() {
     var cs = getComputedStyle(document.documentElement);
     var w = parseFloat(cs.getPropertyValue("--pw")), h = parseFloat(cs.getPropertyValue("--ph"));
@@ -590,7 +590,7 @@ window.PD = (function () {
       '<h3 class="sec-h2">Contact</h3>' +
       '<p class="contact">Suggestions, corrections and licensing:<br><a href="mailto:info@storitellah.com">info@storitellah.com</a></p>' +
       '<p class="contact"><a href="https://storitellah.com" rel="noopener">storitellah.com</a></p>' +
-      '<p class="small">Set in Libre Baskerville and Source Serif 4, with IPA in Gentium. Cover in the manner of a Victorian gilt-on-cloth binding: a border of aperture palmettes and a medallion of a profile whose eye is a lens. Plates drawn for this edition.</p>' +
+      '<p class="small">Set in Libre Baskerville and Source Serif 4, with IPA in Gentium. Cover in the manner of a Victorian gilt-on-cloth binding, with a border and orbit of photography and community icons around a medallion of people of all ages gathered under a camera aperture. Plates drawn for this edition.</p>' +
       "</div></article>";
   }
   function devOpener(side, folio) {
