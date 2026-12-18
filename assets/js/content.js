@@ -102,7 +102,7 @@ window.PD = (function () {
         }
       ],
       partners: { word: "juxtaposition", items: ["a striking/ironic/visual/unexpected *juxtaposition*", "*the juxtaposition of* A *and/with* B"] },
-      practice: "Elliott Erwitt built much of his reputation on witty juxtapositions, often of dogs and their owners. In Robert Doisneau's Un regard oblique (1948), a couple stands at a gallery window: the woman studies one painting while the man's eyes slide towards a painting of a nude, which the viewer can see and she cannot. The meaning lives entirely in the gap between the two glances.",
+      practice: "Elliott Erwitt built much of his reputation on witty juxtapositions, often of dogs and their owners. In Robert Doisneau's Un regard oblique (1948), a couple stands at a gallery window: the woman studies one painting while the man's eyes slide towards a painting of a nude, which the viewer can see and she cannot. ",
       note: ["TIP", "Juxtaposition usually depends on timing. Find the first element, compose around it, and wait for the second to enter the frame."],
       caption: "Fig. J1 Two elements, one idea: scale and speed set against each other.",
       see: ["negative-space", "framing", "rule-of-thirds"], also: ["decisive moment", "street photography"]
@@ -140,7 +140,7 @@ window.PD = (function () {
         }
       ],
       partners: { word: "negative space", items: ["generous/ample *negative space*", "use/leave *negative space*", "a balance of *positive and negative space*"] },
-      practice: "Michael Kenna's photographs of Hokkaido often show a single tree or a short fence in a wide field of snow; the white field is not empty, it is what gives the small subject its weight. Negative space need not be white or plain: a dark night sky or an evenly rippled sea works in the same way.",
+      practice: "Michael Kenna's photographs of Hokkaido often show a single tree or a short fence in a wide field of snow; the white field gives the small subject its weight. Negative space need not be white or plain: a dark night sky or an evenly rippled sea works in the same way.",
       note: ["TIP", "Give a subject that faces or moves in one direction more space in front of it than behind it. This is called lead room or looking room."],
       caption: "Fig. N1 A small subject given weight by the space around it.",
       see: ["symmetry", "rule-of-thirds", "framing"], also: ["minimalism", "lead room"]
@@ -160,7 +160,7 @@ window.PD = (function () {
       ],
       partners: { word: "rule of thirds", items: ["follow/apply/break *the rule of thirds*", "a *rule-of-thirds* grid/overlay", "*intersections*, also called *power points*"] },
       practice: "Most cameras and phones can show a thirds grid in the viewfinder. Landscape photographers commonly set the horizon on one line and a strong feature, such as a tree or rock, near an intersection. Cropping a centred photograph so that the subject falls on a third is one of the most frequent edits photographers make.",
-      note: ["ORIGIN", "The term was coined by the engraver John Thomas Smith in Remarks on Rural Scenery (1797), describing a rule for balancing light and dark in landscape painting. It is a starting point, not a law: centred compositions are often stronger when the subject is symmetrical."],
+      note: ["ORIGIN", "The term was coined by the engraver John Thomas Smith in Remarks on Rural Scenery (1797), describing a rule for balancing light and dark in landscape painting. Centred compositions are often stronger when the subject is symmetrical."],
       caption: "Fig. R1 Horizon on the lower third; the subject on an intersection.",
       see: ["golden-ratio", "symmetry", "negative-space"], also: ["aspect ratio", "cropping"]
     },
@@ -323,7 +323,6 @@ window.PD = (function () {
     var dev = section === "dev";
     return '<article class="page page--gloss page--' + side + (dev ? " page--dev" : "") + '">' +
       runhead(side, folio, guide) +
-      (dev ? '<p class="sect-tag">Development and humanitarian vocabulary</p>' : "") +
       '<div class="gcols">' + colsHTML + "</div>" +
       keyStrip(side) + (dev ? '<div class="thumb thumb--dev" aria-hidden="true"><span>DEV</span></div>' : (letter ? thumb(letter) : "")) + "</article>";
   }
@@ -407,7 +406,6 @@ window.PD = (function () {
     return '<article class="page page--' + side + ' page--study" aria-labelledby="hw-' + e.slug + '">' +
       runhead(side, folio, "Study pages · " + e.heads[0].hw) +
       '<div class="body">' +
-      '<p class="study-tag">Study page S' + e.num + " · Composition</p>" +
       '<div class="bigletter" aria-hidden="true">' + e.letter + e.letter.toLowerCase() + "</div>" +
       '<h2 class="visually-hidden" id="hw-' + e.slug + '">' + e.heads.map(function (h) { return h.hw; }).join(" and ") + "</h2>" +
       '<div class="cols">' + e.heads.map(headHTML).join("") +
@@ -446,9 +444,8 @@ window.PD = (function () {
     return '<article class="page page--' + side + ' page--study page--ethics">' +
       runhead(side, folio, "Study pages · ethics") +
       '<div class="body">' +
-      '<p class="study-tag">Study page S' + ETHICS_NUM + " · Ethics</p>" +
       '<h2 class="sec-h">Photographing people with care</h2>' +
-      '<p class="lede">Photography for NGOs, charities and community projects carries particular responsibilities: the people in the pictures often have less power than the organisation telling their story. These principles summarise widely used sector guidance.</p>' +
+      '<p class="lede">People photographed for NGOs and community projects usually have less say over the pictures than the organisation that publishes them. The points below follow the Dóchas Code (2007), Bond’s guidelines (2019, revised 2024) and UNICEF’s ethical reporting guidelines.</p>' +
       '<ol class="principles">' + P.map(function (p) {
         return "<li><b>" + go(p[0], p[1]) + ".</b> " + p[2] + "</li>";
       }).join("") + "</ol></div>" + keyStrip(side) + "</article>";
@@ -462,7 +459,7 @@ window.PD = (function () {
       "<li>Do I have consent from each identifiable person, and assent from children?</li>" +
       "<li>Have I explained every intended use, including social media and fundraising?</li>" +
       "<li>Could this image, caption or geotag expose anyone to harm?</li>" +
-      "<li>Does the frame show agency and context, not only need?</li>" +
+      "<li>Does the frame show what people are doing about their situation?</li>" +
       "<li>Would the people in the picture recognise themselves in the story?</li></ul></section>" +
       '<div class="lower"><aside class="note"><h3 class="box-h">Sources</h3><p>Dóchas Code of Conduct on Images and Messages (2007) and Guide to Ethical Communications (2023); Bond, <i>Putting the people in the pictures first</i> (2019, updated 2024); UNICEF ethical reporting guidelines; Wang and Burris, photovoice (1997).</p></aside>' +
       '<nav class="see" aria-label="See also"><h3 class="box-h">See also</h3><ul>' +
@@ -487,7 +484,7 @@ window.PD = (function () {
   function backCover(side) {
     return '<article class="page cover cover--art cover--back page--' + side + '" aria-label="Back cover">' +
       window.PD_COVERS.render(COVER_ID, "", true, pageAspect()) +
-      '<div class="back-overlay"><p class="back-blurb">From the daguerreotype to the deepfake, from aperture to informed consent: <b>The Dictionary of Photography</b> defines ' + TERMS.length + ' terms twice over, in plain English and in technical depth, with illustrated study pages on composition and on photographing people with care.</p>' +
+      '<div class="back-overlay"><p class="back-blurb">' + TERMS.length + ' photography terms, from the daguerreotype to the deepfake, each defined twice: once in plain English and once in technical detail. Illustrated pages cover composition and consent, and a separate section covers the vocabulary of development work.</p>' +
       '<p class="back-author">Brian Otieno</p>' +
       '<p class="back-links"><a href="https://storitellah.com" rel="noopener">storitellah.com</a><br>info@storitellah.com</p></div></article>';
   }
@@ -495,16 +492,15 @@ window.PD = (function () {
     return '<article class="page page--' + side + ' page--front" aria-label="Title page">' +
       runhead(side, folio, "") +
       '<div class="body title-body">' +
-      '<p class="eyebrow">Storitellah</p>' +
       '<h2 class="title-h">The Dictionary of Photography</h2>' +
-      '<p class="title-sub">The essential lexicon of visual language, technique and practice</p>' +
       '<p class="title-author">Brian Otieno</p>' +
       '<hr class="rule">' +
       '<div class="intro">' +
-      "<p>This dictionary explains " + TERMS.length + " words used by photographers, from the chemistry of the first daguerreotypes to the vocabulary of social media and the ethics of photographing people. A separate section near the end defines " + DEV_TERMS.length + " terms used by development and humanitarian organisations, such as resilience and urban resilience. Every entry gives two senses: a short explanation <b>in short</b>, for anyone who has just picked up a camera, and a <b>technical</b> sense with the precise meaning, the numbers and the history.</p>" +
-      "<p>Eighteen illustrated study pages in the middle of the book show eight core composition techniques at work, and set out the principles of consent and dignity used by NGOs and community storytellers.</p>" +
+      "<p>This dictionary defines " + MAIN_TERMS.length + " words that photographers use: camera and darkroom terms, historical processes such as the daguerreotype and the tintype, the vocabulary of phones and social media, and the language of consent used when photographing people.</p>" +
+      "<p>Each entry has two senses. The first, marked <span class=\"sign\">IN SHORT</span>, is written for someone who has just picked up a camera. The second, marked <span class=\"sign\">TECHNICAL</span>, gives the exact meaning, with figures and dates where they matter.</p>" +
+      "<p>Study pages S1 to S18, in the middle of the book, illustrate eight composition techniques and set out how NGOs ask photographers to handle consent. " + DEV_TERMS.length + " terms from development and humanitarian work have their own section after Z.</p>" +
       "</div>" +
-      '<p class="imprint">Written by Brian Otieno · Published by <a href="https://storitellah.com" rel="noopener">Storitellah</a> · British English</p>' +
+      
       "</div></article>";
   }
   function contentsPage(side, folio, ctx) {
@@ -514,7 +510,7 @@ window.PD = (function () {
     var study = STUDY.map(function (e) {
       return '<li><a href="#' + e.target + '" data-goto="' + e.target + '"><span class="toc-t">' + e.heads[0].hw + '</span><span class="toc-dots"></span><span class="toc-n">S' + e.num + "</span></a></li>";
     }).join("") + '<li><a href="#plate-ethics" data-goto="plate-ethics"><span class="toc-t">consent and dignity</span><span class="toc-dots"></span><span class="toc-n">S' + ETHICS_NUM + "</span></a></li>";
-    var fm = [["how-to-use", "How to use", ctx.folios["how-to-use"]], ["labels", "Labels and codes", ctx.folios.labels], ["development", "Development vocabulary", ctx.folios.development], ["quick-reference", "Quick reference", ctx.folios["quick-reference"]], ["colophon", "About and contact", ctx.folios.colophon]].map(function (f) {
+    var fm = [["how-to-use", "How to use", ctx.folios["how-to-use"]], ["labels", "Labels and codes", ctx.folios.labels], ["development", "Development terms", ctx.folios.development], ["quick-reference", "Quick reference", ctx.folios["quick-reference"]], ["colophon", "About and contact", ctx.folios.colophon]].map(function (f) {
       return '<li><a href="#' + f[0] + '" data-goto="' + f[0] + '"><span class="toc-t">' + f[1] + '</span><span class="toc-dots"></span><span class="toc-n">' + f[2] + "</span></a></li>";
     }).join("");
     return '<article class="page page--' + side + ' page--front" aria-label="Contents">' +
@@ -573,7 +569,7 @@ window.PD = (function () {
     return '<article class="page page--' + side + ' page--front" aria-label="Quick reference">' +
       runhead(side, folio, "Quick reference") +
       '<div class="body"><h2 class="sec-h">Choosing a technique</h2>' +
-      '<p class="small">Techniques combine. A strong frame often uses several at once: leading lines that end on a third, a subject framed by a doorway, and negative space beyond it.</p>' +
+      '<p class="small">Most good pictures use more than one: a road that leads to a figure on a third, say, or a face framed by a doorway with empty sky behind.</p>' +
       '<div class="tablewrap"><table class="qref"><thead><tr><th scope="col">Technique</th><th scope="col">What it does</th><th scope="col">Try it with</th></tr></thead><tbody>' +
       rows.map(function (r) { return '<tr><th scope="row">' + go("plate-" + r[0], studyBySlug[r[0]].heads[0].hw) + "</th><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") +
       "</tbody></table></div>" +
@@ -585,12 +581,12 @@ window.PD = (function () {
       runhead(side, folio, "Colophon") +
       '<div class="body colophon">' + F.emblem() +
       '<h2 class="sec-h">About this book</h2>' +
-      "<p><b>The Dictionary of Photography</b>, written by Brian Otieno and published by Storitellah, is a reference to the language of photography: technique, equipment, history, the vocabulary of social media, and the ethics of photographing people.</p>" +
-      "<p>Definitions follow established photographic usage. Historical dates and the descriptions of sector codes have been checked against published sources; examples of practice refer to published work by the photographers named.</p>" +
+      "<p><b>The Dictionary of Photography</b> was written by Brian Otieno and published by Storitellah. It covers photographic technique and equipment, the history of photographic processes, phone and social media vocabulary, the ethics of photographing people, and the terms used in development work.</p>" +
+      "<p>Definitions follow standard photographic usage. Dates, and the descriptions of NGO codes and UN definitions, were checked against published sources. The examples of practice describe published work by the photographers named.</p>" +
       '<h3 class="sec-h2">Contact</h3>' +
       '<p class="contact">Suggestions, corrections and licensing:<br><a href="mailto:info@storitellah.com">info@storitellah.com</a></p>' +
       '<p class="contact"><a href="https://storitellah.com" rel="noopener">storitellah.com</a></p>' +
-      '<p class="small">Set in Libre Baskerville and Source Serif 4, with IPA in Gentium. Cover in the manner of a Victorian gilt-on-cloth binding, with a border and orbit of photography and community icons around a medallion of people of all ages gathered under a camera aperture. Plates drawn for this edition.</p>' +
+      '<p class="small">Set in Libre Baskerville and Source Serif 4, with IPA in Gentium and cover lettering in Cinzel. Cover: gilt on navy cloth, with a border of photography and community icons around a lens aperture.</p>' +
       "</div></article>";
   }
   function devOpener(side, folio) {
@@ -604,13 +600,12 @@ window.PD = (function () {
     ];
     return '<article class="page page--' + side + ' page--front page--dev-open" aria-label="Development and humanitarian vocabulary">' +
       runhead(side, folio, "Development vocabulary") +
-      '<div class="body"><p class="study-tag">Section · ' + DEV_TERMS.length + " entries</p>" +
+      '<div class="body">' +
       '<h2 class="sec-h">Development and humanitarian vocabulary</h2>' +
-      '<p class="lede">Photographers working with NGOs, UN agencies and community organisations meet a second vocabulary in every brief and report. This section defines the terms that come up most, from <i>resilience</i> and <i>urban resilience</i> to <i>localisation</i> and <i>theory of change</i>, using the definitions of the agencies that set them, and notes how each one affects what and how you photograph.</p>' +
+      '<p class="lede">NGO briefs, UN reports and donor contracts use their own vocabulary. This section defines ' + DEV_TERMS.length + ' of the terms photographers meet most often. Definitions follow the agencies that wrote them, such as UNDRR for <i>resilience</i> and UN-Habitat for <i>urban resilience</i>, and each example says what the term means for a photographer.</p>' +
       '<div class="themes">' + themes.map(function (t) {
         return '<div class="theme"><h3 class="sec-h2">' + t[0] + "</h3><p>" + t[1].map(function (sl) { return termBySlug[sl] ? go(sl, esc(termBySlug[sl].hw)) : ""; }).join(" · ") + "</p></div>";
       }).join("") + "</div>" +
-      '<p class="small">Entries follow the same pattern as the main dictionary: an <b>in short</b> sense, a <b>technical</b> sense with the source definition, and an example of what it means for photography.</p>' +
       "</div>" + keyStrip(side) + "</article>";
   }
   function notesPage(side, folio) {

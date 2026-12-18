@@ -146,7 +146,7 @@ LUMENARY.add([
  r:["Informed consent","Gatekeeper","Community-led storytelling"]},
 {t:"Representation",ipa:"ˌrep.rɪ.zenˈteɪ.ʃən",pos:"noun",gr:"[U]",c:"ethics",
  s:"the way a group of people is shown in images and stories, and whether this is fair and accurate.",
- se:"Fair representation means showing doctors and teachers, not only victims.",
+ se:"Fair representation includes the community's own doctors and teachers.",
  a:"the construction of meaning about people and places through images; ethical representation is accurate, contextual and diverse, avoids reducing people to a single story, and considers who is creating the images and for whom.",
  ae:"An audit of the photo library showed narrow representation of women.",
  r:["Stereotype","Agency","Dignity"]},

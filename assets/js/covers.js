@@ -402,44 +402,65 @@ window.PD_COVERS = (function () {
   function sprig(x, y, g) {
     return '<path d="M' + x + " " + (y - 5) + "l2.2 5-2.2 5-2.2-5z M" + (x - 5) + " " + y + "l5 2.2 5-2.2-5-2.2z" + '" fill="' + g + '"/>';
   }
+  /* a finely drawn lens: ridged focus ring, eight curved blades, dark opening (200 × 200 box) */
+  function lensArt(ink, paper) {
+    var o = '<circle cx="100" cy="100" r="93" stroke-width="2.6"/><circle cx="100" cy="100" r="84" stroke-width="1.1"/>', k, a;
+    for (k = 0; k < 90; k++) { a = k * 4 * Math.PI / 180; o += '<path d="M' + (100 + Math.cos(a) * 85.5).toFixed(2) + " " + (100 + Math.sin(a) * 85.5).toFixed(2) + "L" + (100 + Math.cos(a) * 91.5).toFixed(2) + " " + (100 + Math.sin(a) * 91.5).toFixed(2) + '" stroke-width="1"/>'; }
+    o += '<circle cx="100" cy="100" r="74" stroke-width="2.2"/>';
+    var inner = [];
+    for (k = 0; k < 8; k++) {
+      var a0 = (k * 45 - 90) * Math.PI / 180, a1 = a0 + 67.5 * Math.PI / 180, ac = a0 + 24 * Math.PI / 180;
+      var p0 = [100 + Math.cos(a0) * 74, 100 + Math.sin(a0) * 74], p1 = [100 + Math.cos(a1) * 25, 100 + Math.sin(a1) * 25], pc = [100 + Math.cos(ac) * 50, 100 + Math.sin(ac) * 50];
+      o += '<path d="M' + p0[0].toFixed(2) + " " + p0[1].toFixed(2) + "Q" + pc[0].toFixed(2) + " " + pc[1].toFixed(2) + " " + p1[0].toFixed(2) + " " + p1[1].toFixed(2) + '" stroke-width="1.6"/>';
+      inner.push(p1[0].toFixed(2) + " " + p1[1].toFixed(2));
+    }
+    o += '<path d="M' + inner.join("L") + 'Z" fill="' + ink + '" stroke-width="1.6"/>';
+    o += '<path d="M89 92a13 13 0 0 1 10-8" stroke="' + paper + '" stroke-width="2.4"/><circle cx="108" cy="106" r="1.8" fill="' + paper + '" stroke="none"/>';
+    return o;
+  }
   function community(back) {
-    var id = "cm", g = "url(#gilt-cm)", gl = "#e2c070", out = giltDefs(id, "#1f3d6b", "#2d528a") + clothBg(id);
-    var a = 26, b = 112, mid = (a + b) / 2;
+    var id = "cm", ink = "#1f3d6b", gl = "#e2c070", paper = "#efe6cf";
+    var g = "url(#foil-cm)";
+    var out = giltDefs(id, ink, "#2d528a") +
+      '<defs><linearGradient id="foil-cm" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + W + '" y2="' + H + '">' +
+      '<stop offset="0" stop-color="#f1d98f"/><stop offset="0.3" stop-color="#c79a3e"/><stop offset="0.52" stop-color="#f0d88e"/><stop offset="0.75" stop-color="#b98b33"/><stop offset="1" stop-color="#e9cd80"/></linearGradient>' +
+      '<filter id="stamp-cm" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.1" stdDeviation="0.5" flood-color="#0a1830" flood-opacity="0.75"/></filter></defs>' +
+      clothBg(id) + '<g filter="url(#stamp-cm)">';
+    var a = 28, b = 112, mid = (a + b) / 2 + 2;
     out += '<rect x="' + a + '" y="' + a + '" width="' + (W - 2 * a) + '" height="' + (H - 2 * a) + '" fill="none" stroke="' + g + '" stroke-width="2.4"/>';
-    out += '<rect x="' + (a + 7) + '" y="' + (a + 7) + '" width="' + (W - 2 * a - 14) + '" height="' + (H - 2 * a - 14) + '" fill="none" stroke="' + g + '" stroke-width="1.1"/>';
-    // the icon band: every icon in a gilt ring, a small star between neighbours
+    out += '<rect x="' + (a + 7) + '" y="' + (a + 7) + '" width="' + (W - 2 * a - 14) + '" height="' + (H - 2 * a - 14) + '" fill="none" stroke="' + g + '" stroke-width="1"/>';
+    // icon band: rings evenly spaced on every side, a small star between neighbours
     var pts = perimeter(mid, 66), k = 0;
     pts.forEach(function (p, i) {
-      var corner = isCorner(p, mid);
-      if (corner) {
-        out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="28" fill="#1f3d6b" stroke="' + g + '" stroke-width="2"/>' + icon("aperture", p[0], p[1], 34, gl, 1.6);
+      if (isCorner(p, mid)) {
+        out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="27" fill="' + ink + '" stroke="' + g + '" stroke-width="2"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="22.5" fill="none" stroke="' + g + '" stroke-width="0.9"/>' + icon("aperture", p[0], p[1], 30, gl, 1.5);
       } else {
-        out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="21" fill="none" stroke="' + g + '" stroke-width="1.3"/>' + icon(mixedIcon(k++), p[0], p[1], 24, gl, 1.6);
+        out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="20.5" fill="none" stroke="' + g + '" stroke-width="1.3"/>' + icon(mixedIcon(k++), p[0], p[1], 23, gl, 1.5);
       }
       var q = pts[(i + 1) % pts.length];
-      out += sprig((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, g);
+      out += sprig((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, gl);
     });
     out += beadedFrame(b, g);
-    var cx = W / 2, cy = Math.round(H / 2) + 6;
-    if (back) return out + medallion(cx, Math.round(H * 0.2), 34, g, "#efe6cf", ART.gathering, "#1f3d6b");
-    // title on one line, fitted to the inner frame, with ornamental rules
-    var tw = W - 2 * (b + 34), ty = Math.round(b + 18 + (cy - 190 - b - 18) * 0.5) + 8;
-    out += '<text x="' + cx + '" y="' + ty + '" text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600" font-size="20" textLength="' + tw + '" lengthAdjust="spacing">THE DICTIONARY OF PHOTOGRAPHY</text>';
-    out += '<path d="M' + (cx - 120) + " " + (ty + 22) + "h100M" + (cx + 20) + " " + (ty + 22) + 'h100" stroke="' + gl + '" stroke-width="1.3"/>' + sprig(cx, ty + 22, g);
-    // orbit of icons round the medallion
-    var R = 160, n = 12, i;
-    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + g + '" stroke-width="1" stroke-dasharray="2 6" stroke-linecap="round"/>';
-    for (i = 0; i < n; i++) {
-      var an = (i / n) * Math.PI * 2 - Math.PI / 2, x = cx + Math.cos(an) * R, y = cy + Math.sin(an) * R;
-      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="20" fill="#1f3d6b" stroke="' + g + '" stroke-width="1.5"/>' + icon(mixedIcon(i + 5), x, y, 24, gl, 1.6);
+    var cx = W / 2, cy = Math.round(H / 2);
+    if (back) return out + "</g>" + medallion(cx, Math.round(H * 0.2), 36, g, paper, lensArt(ink, paper), ink);
+    // vertical rhythm: title and name sit at equal distances above and below the centre
+    var R = 166, top = b + 18, room = cy - R - 22 - top, ty = Math.round(top + room * 0.5 + 7), ay = Math.round(2 * cy - ty + 13);
+    out += '<text x="' + cx + '" y="' + ty + '" text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600" font-size="21" textLength="' + (W - 2 * (b + 40)) + '" lengthAdjust="spacing">THE DICTIONARY OF PHOTOGRAPHY</text>';
+    function rule(y) { return '<path d="M' + (cx - 118) + " " + y + "h96M" + (cx + 22) + " " + y + 'h96" stroke="' + gl + '" stroke-width="1.2"/>' + sprig(cx, y, gl); }
+    out += rule(ty + 24);
+    // orbit: twelve icons evenly round the lens
+    var n = 12, i2;
+    for (i2 = 0; i2 < n; i2++) {
+      var an = (i2 / n) * Math.PI * 2 - Math.PI / 2, x = cx + Math.cos(an) * R, y = cy + Math.sin(an) * R;
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="19.5" fill="' + ink + '" stroke="' + g + '" stroke-width="1.4"/>' + icon(mixedIcon(i2 + 5), x, y, 22, gl, 1.5);
     }
-    out += medallion(cx, cy, 98, g, "#efe6cf", ART.gathering, "#1f3d6b");
-    // author, mirrored below the orbit
-    var ay = H - (ty - 0) + 0;
-    out += '<path d="M' + (cx - 120) + " " + (ay - 34) + "h100M" + (cx + 20) + " " + (ay - 34) + 'h100" stroke="' + gl + '" stroke-width="1.3"/>' + sprig(cx, ay - 34, g);
-    out += '<text x="' + cx + '" y="' + ay + '" text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600" font-size="18" letter-spacing="8">BRIAN OTIENO</text>';
+    out += rule(ay - 37);
+    out += '<text x="' + cx + '" y="' + ay + '" text-anchor="middle" fill="' + g + '" font-family="' + ROMAN + '" font-weight="600" font-size="18" letter-spacing="9">BRIAN OTIENO</text>';
+    out += "</g>";
+    out += medallion(cx, cy, 104, g, paper, lensArt(ink, paper), ink);
     return out;
   }
+
 
 
   /* =====================================================================
@@ -560,7 +581,7 @@ window.PD_COVERS = (function () {
     { id: "gilt-medallion", name: "Gilt medallion", fluid: true, family: "gilt", cloth: "#1f3d6b", paper: "#efe6cf", note: "Closest to your reference: navy cloth, a gilt border of aperture palmettes on a waving stem, beaded rules, and a cream medallion with a classical profile whose eye is a camera lens, lettered HUMANITAS.", draw: giltMedallion },
     { id: "lexicon", name: "Lexicon frieze", fluid: true, family: "gilt", cloth: "#5a1a22", paper: "#f0e4cc", note: "Oxblood cloth whose border is spelled out in gilt with terms from the book (aperture, bokeh, chiaroscuro, consent, dignity and more), aperture corner blocks, and a medallion of two faces in conversation with a lens between them.", draw: lexicon },
     { id: "contact-sheet", name: "Contact sheet", fluid: true, family: "gilt", cloth: "#1f3b2e", paper: "#efe8d6", note: "Bottle-green cloth with a gilt film-strip border, each frame holding a person, couple, elder or child, and a medallion of three generations seen through a hexagonal aperture.", draw: contactSheet },
-    { id: "community", name: "Community", fluid: true, family: "gilt", note: "Navy cloth with a gilt border and an orbit of photography and community icons around a medallion of people of all ages gathered under a camera aperture; the title on one line.", draw: community },
+    { id: "community", name: "Community", fluid: true, family: "gilt", note: "Navy cloth with a gilt border and an orbit of photography and community icons around a finely drawn lens; the title on one line.", draw: community },
     { id: "gallery-wall", name: "Gallery wall", fluid: true, note: "Linen-coloured cover hung with nine matted prints of everyday life: a family, a market, a classroom, a farm, children's football, a fishing boat, a city street, a portrait and a mother and child.", draw: galleryWall },
     { id: "film-strips", name: "Film strips", fluid: true, note: "Deep teal with two strips of film running across the top and bottom, ten frames of community life, and the title in clean capitals between them.", draw: filmStrips },
     { id: "instant-prints", name: "Instant prints", fluid: true, note: "Warm sand cover with three instant photographs dropped on the table: a market, a football match and a family.", draw: instantPrints },

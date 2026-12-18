@@ -479,7 +479,7 @@
       if (m.mode !== S.mode || Math.abs(m.pw - S.pw) > 1 || Math.abs(m.ph - S.ph) > 1) build(anchorId());
     }, 150);
   });
-  $("total").textContent = PD.TERMS.length;
+  if ($("total")) $("total").textContent = PD.TERMS.length;
   var FACES = ['600 16px "Cinzel"', '700 16px "Libre Baskerville"', 'italic 400 16px "Libre Baskerville"', '400 16px "Libre Baskerville"',
     '400 16px "Source Serif 4"', 'italic 400 16px "Source Serif 4"', '600 16px "Source Serif 4"', '700 16px "Source Serif 4"',
     '400 16px "Gentium Book Plus"', '500 16px "IBM Plex Sans Condensed"', '600 16px "IBM Plex Sans Condensed"', '700 16px "IBM Plex Sans Condensed"'];
